@@ -32,24 +32,6 @@ watermelon|semangka|🍉
 pineapple|nanas|🍍
 coconut|kelapa|🥥
 strawberry|stroberi|🍓`) },
-  { id: 'bunyi1', e: 'First sounds', j: 'benih', w: k(`sun||☀️
-sock||🧦
-snake||🐍
-moon||🌙
-milk||🥛
-monkey||🐒
-ball||⚽
-bear||🐻
-banana||🍌
-turtle||🐢
-tiger||🐅
-tomato||🍅
-fish||🐟
-fox||🦊
-foot||🦶🏽
-cat||🐈
-car||🚗
-cake||🍰`), fonik: { ronde: [{ b: 's m b' }, { b: 't f k' }, { b: 's m b t f k' }] } },
   { id: 'keluarga', e: 'My family', j: 'benih', n: 'Keluargaku', w: k(`mom|ibu|p:mom
 dad|ayah|p:dad
 baby|bayi|p:baby
@@ -127,19 +109,6 @@ u|umbrella|payung|☂️
 l|lion|singa|🦁
 f|fish|ikan|🐟
 b|ball|bola|⚽`), eja: ['dog', 'bus', 'bed'] },
-  { id: 'bunyi2', e: 'Sound it out', j: 'tunas', w: k(`cat||🐈
-hat||🎩
-map||🗺️
-pan||🍳
-pin||📌
-pig||🐖
-sun||☀️
-bus||🚌
-cup||☕
-pen||🖊️
-bed||🛏️
-dog||🐕
-log||🪵`), fonik: { ronde: [{ b: 'a i', kata: ['c a t', 'h a t', 'm a p', 'p a n', 'p i n', 'p i g'] }, { b: 'u e o', kata: ['s u n', 'b u s', 'c u p', 'p e n', 'b e d', 'd o g', 'l o g'] }, { b: '' }] } },
   { id: 'cuaca', e: 'Look up', j: 'tunas', n: 'Lihat ke langit', w: k(`sun|matahari|☀️
 rain|hujan|🌧️
 cloud|awan|☁️
@@ -206,22 +175,6 @@ I see [an] elephant.|a|Aku melihat seekor gajah.|🐘
 He has [an] umbrella.|a|Dia punya sebuah payung.|☂️
 This is [an] egg.|a|Ini sebutir telur.|🥚
 That is [a] school.|an|Itu sebuah sekolah.|🏫`) },
-  { id: 'bunyi3', e: 'Two letters, one sound', j: 'pohon', w: k(`ship||🚢
-fish||🐟
-shell||🐚
-chick||🐤
-cheese||🧀
-tooth||🦷
-sheep||🐑
-bath||🛁
-tree||🌳
-bee||🐝
-moon||🌙
-spoon||🥄
-boot||👢
-rain||🌧️
-train||🚆
-snail||🐌`), fonik: { ronde: [{ b: 'sh ch ee', kata: ['sh i p', 'f i sh', 'sh e ll', 'ch i ck', 'b ee', 't r ee', 'sh ee p'] }, { b: 'th oo ai', kata: ['b a th', 't oo th', 'm oo n', 'b oo t', 's p oo n', 'r ai n', 't r ai n', 's n ai l'] }, { b: '' }] } },
   { id: 'jamak', e: 'One, two, many', j: 'pohon', n: 'Satu, dua, banyak', rahasia: ['Banyak? Tambah s!', 'Dalam bahasa Indonesia kita bilang "dua kucing". Dalam bahasa Inggris, kalau lebih dari satu, ujungnya ditambah <b>s</b>: one cat, two cat<b>s</b>.', 'Many? Add s!', 'One cat, two cat<b>s</b>. One ball, five ball<b>s</b>. A few words stay the same: one fish, two <b>fish</b>.'], s: k(`I see two [cats].|cat|Aku melihat dua kucing.|2:🐈
 There is one [duck].|ducks|Ada satu bebek.|🦆
 She has three [apples].|apple|Dia punya tiga apel.|3:🍎
@@ -486,5 +439,59 @@ export const HITUNG = ['banana', 'apple', 'mango', 'coconut', 'egg'], banyak = (
 export const ucapHuruf = h => h[0] === 'x' ? 'X. Fox ends with X.' : `${h[0].toUpperCase()}. ${h[0].toUpperCase()} is for ${h[1]}.`;
 
 // phonics: how a letter or a letter pair sounds. grapheme -> [name of the clip, sound in phonetic letters, example words]
-export const BUNYI = { s: ['s', 's', 'sun sock snake'], m: ['m', 'm', 'moon milk monkey'], b: ['b', 'b', 'ball bear banana'], t: ['t', 't', 'turtle tiger tomato'], f: ['f', 'f', 'fish fox foot'], k: ['k', 'k', 'cat car cake'], c: ['k', 'k', 'cat car cake'], ck: ['k', 'k', ''], a: ['a', 'æ', 'cat hat map'], i: ['i', 'ɪ', 'pin pig'], u: ['u', 'ʌ', 'sun bus cup'], e: ['e', 'ɛ', 'pen bed'], o: ['o', 'ɑ', 'dog log'], h: ['h', 'h', ''], p: ['p', 'p', 'pig pen pan'], n: ['n', 'n', ''], g: ['g', 'ɡ', ''], d: ['d', 'd', ''], l: ['l', 'l', ''], ll: ['l', 'l', ''], r: ['r', 'ɹ', ''], sh: ['sh', 'ʃ', 'ship fish shell'], ch: ['ch', 'ʧ', 'chick cheese'], ee: ['ee', 'iː', 'tree bee sheep'], th: ['th', 'θ', 'bath tooth'], oo: ['oo', 'uː', 'moon spoon boot'], ai: ['ai', 'eɪ', 'rain train snail'] };
+export const BUNYI = { s: ['s', 's', 'sun sock snake six sad sister'], m: ['m', 'm', 'moon milk monkey mango mom'], b: ['b', 'b', 'ball bear banana bike baby bird bus'], t: ['t', 't', 'turtle tiger tomato ten two'], f: ['f', 'f', 'fish fox foot five family'], k: ['k', 'k', 'key kite'], c: ['k', 'k', 'cat car cake cow cup cap'], ck: ['k', 'k', ''], a: ['a', 'æ', 'ant apple cat hat map'], i: ['i', 'ɪ', 'pin pig insect'], u: ['u', 'ʌ', 'sun bus cup'], e: ['e', 'ɛ', 'egg pen bed elephant'], o: ['o', 'ɑ', 'dog log fox'], h: ['h', 'h', 'hat hand house happy helicopter'], p: ['p', 'p', 'pig pen pan pineapple'], n: ['n', 'n', 'nose nine noodles'], g: ['g', 'ɡ', ''], d: ['d', 'd', 'dog duck doll dad dance'], l: ['l', 'l', 'leg lion log'], ll: ['l', 'l', ''], r: ['r', 'ɹ', 'red rice rabbit rain run rocket'], sh: ['sh', 'ʃ', 'ship fish shell sheep'], ch: ['ch', 'ʧ', 'chick cheese chair chicken'], ee: ['ee', 'iː', 'tree bee sheep sleep'], th: ['th', 'θ', 'bath tooth mouth'], oo: ['oo', 'uː', 'moon spoon boot tooth'], ai: ['ai', 'eɪ', 'rain train snail'] };
+// phonics runs through every lesson of ages 3-12: the sounds each lesson brings in, chosen to fit its own words (first round, second round)
+export const FONIK = { hewan: 'c d', warna: 'b r', buah: 'm p', keluarga: 's f', angka: 't s', tubuh: 'n l', mainan: 'b d', makan: 'r c', huruf1: 'a i', hutan: 't s', huruf2: 'e m', kendaraan: 'r h', huruf3: 'o b', cuaca: 'u m', huruf4: 'i k', baju: 'c a', huruf5: 'e o', gerak: 'd r', rasa: 'h s', salam: 'ee', sekolah: 'oo', jamak: 'sh', sifat: 'ai', tobe: 'th', rumah: 'ch', sedang: 'ee', suka: 'oo', kerja: 'ch', harian: 'th', kemarin: 'ai', tanya: 'sh' };
+// words to blend, sound by sound
+export const GABUNG = { tunas: ['a n t', 'p i n', 'p a n', 'c a t', 'h a t', 'm a p', 'p e n', 'p i g', 's u n', 'b u s', 'c u p', 'b e d', 'd o g', 'l o g'], pohon: ['sh i p', 'f i sh', 'sh e ll', 'ch i ck', 'b ee', 't r ee', 'sh ee p', 's l ee p', 'b a th', 't oo th', 'm oo n', 'b oo t', 's p oo n', 'r ai n', 't r ai n', 's n ai l'] };
+// extra words for the sounds (the names are the audio files they are in)
+export const KATA_FONIK = {
+  bunyi1: k(`sun||☀️
+sock||🧦
+snake||🐍
+moon||🌙
+milk||🥛
+monkey||🐒
+ball||⚽
+bear||🐻
+banana||🍌
+turtle||🐢
+tiger||🐅
+tomato||🍅
+fish||🐟
+fox||🦊
+foot||🦶🏽
+cat||🐈
+car||🚗
+cake||🍰`),
+  bunyi2: k(`cat||🐈
+hat||🎩
+map||🗺️
+pan||🍳
+pin||📌
+pig||🐖
+sun||☀️
+bus||🚌
+cup||☕
+pen||🖊️
+bed||🛏️
+dog||🐕
+log||🪵`),
+  bunyi3: k(`ship||🚢
+fish||🐟
+shell||🐚
+chick||🐤
+cheese||🧀
+tooth||🦷
+sheep||🐑
+bath||🛁
+tree||🌳
+bee||🐝
+moon||🌙
+spoon||🥄
+boot||👢
+rain||🌧️
+train||🚆
+snail||🐌`)
+};
 export const bunyi = g => `/${BUNYI[g][0]}/`;

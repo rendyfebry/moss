@@ -45,5 +45,5 @@ At most three players per device; the x on the player list removes one after a c
 
 ## Phonics
 
-`public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds come from `tools/record-sounds.py`, which cuts them out of spoken words.
+Phonics has no lessons of its own: every round for ages 3-12 has a few phonics steps woven in between its words and letters (`anyam` in `lesson-builder.js`, `untai` in `phonics.js`; which sounds each lesson brings is in `FONIK` in `curriculum.js`). `public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds come from `tools/record-sounds.py`, which cuts them out of spoken words.
 
