@@ -325,7 +325,7 @@ ferris wheel|bianglala|🎡|60
 castle|istana|🏰|80`);
 // stories: page = [scene, english, indonesian, things [picture, x%, y%, width%]]
 export const CERITA = [
-  { id: 'telur', n: 'Where Is My Egg?', id_: 'Di mana telurku?', w: '#f0b429', h: [
+  { id: 'telur', j: 'benih', n: 'Where Is My Egg?', id_: 'Di mana telurku?', w: '#f0b429', h: [
     ['kebun', 'This is Hen.', 'Ini Ibu Ayam.', [['🐔', 50, 68, 36]]],
     ['kebun', 'Hen has an egg.', 'Ibu Ayam punya sebutir telur.', [['🐔', 36, 68, 34], ['🥚', 68, 78, 15]]],
     ['kebun', 'Oh no! Where is the egg?', 'Aduh! Di mana telurnya?', [['🐔', 50, 68, 36], ['❓', 75, 42, 14]]],
@@ -333,7 +333,7 @@ export const CERITA = [
     ['kolam', 'Is it in the water? No!', 'Di dalam air? Bukan!', [['🐔', 22, 48, 25], ['🐟', 62, 76, 20]]],
     ['hutan', 'Look! The egg can walk!', 'Lihat! Telurnya bisa berjalan!', [['🐔', 28, 70, 30], ['🐣', 69, 76, 21]]],
     ['kebun', 'Hello, baby bird!', 'Halo, anak burung!', [['🐔', 36, 68, 34], ['🐥', 69, 76, 19], ['❤️', 55, 38, 11]]]] },
-  { id: 'malam', n: 'Good Night, Moss', id_: 'Selamat tidur, Moss', w: '#3d4f9f', h: [
+  { id: 'malam', j: 'benih', n: 'Good Night, Moss', id_: 'Selamat tidur, Moss', w: '#3d4f9f', h: [
     ['malam', 'It is night. The moon is up.', 'Hari sudah malam. Bulan sudah terbit.', [['c:moss', 34, 62, 36]]],
     ['malam', 'Good night, Pip.', 'Selamat tidur, Pip.', [['c:moss-dadah', 30, 62, 36], ['c:pip', 68, 74, 20]]],
     ['malam', 'Good night, frog.', 'Selamat tidur, katak.', [['c:moss-dadah', 30, 62, 36], ['🐸', 68, 76, 19]]],
@@ -341,7 +341,7 @@ export const CERITA = [
     ['kamar', 'Oh no! Moss cannot sleep. Where is his teddy bear?', 'Aduh! Moss tidak bisa tidur. Di mana boneka beruangnya?', [['c:moss-bingung', 48, 58, 38]]],
     ['kamar', 'Here it is! Thank you, Pip.', 'Ini dia! Terima kasih, Pip.', [['c:moss-sorak', 34, 58, 38], ['🧸', 62, 74, 17], ['c:pip-terbang', 80, 66, 17]]],
     ['kamar', 'Good night, Moss. Sleep well.', 'Selamat tidur, Moss. Tidur yang nyenyak.', [['c:moss-tidur', 46, 58, 40], ['🧸', 71, 76, 15]]]] },
-  { id: 'apel', n: 'Moss Is Hungry', id_: 'Moss lapar', w: '#4f9a6b', h: [
+  { id: 'apel', j: 'tunas', n: 'Moss Is Hungry', id_: 'Moss lapar', w: '#4f9a6b', h: [
     ['kebun', 'Moss is hungry. He sees a big red apple.', 'Moss lapar. Dia melihat apel merah besar.', [['c:moss', 32, 58, 38], ['x:pohon', 74, 48, 50], ['🍎', 74, 34, 10]]],
     ['kebun', 'But the apple is high in the tree.', 'Tetapi apelnya tinggi di atas pohon.', [['c:moss-bingung', 26, 60, 34], ['x:pohon', 70, 44, 58], ['🍎', 70, 27, 11]]],
     ['kebun', 'Moss jumps and jumps. It is too high!', 'Moss melompat dan melompat. Terlalu tinggi!', [['x:pohon', 74, 44, 58], ['🍎', 74, 27, 11], ['c:moss-sorak', 32, 46, 34]]],
@@ -349,17 +349,81 @@ export const CERITA = [
     ['kebun', 'Pip flies up, up, up!', 'Pip terbang naik, naik, naik!', [['x:pohon', 70, 44, 58], ['🍎', 70, 27, 11], ['c:pip-terbang', 48, 24, 18], ['c:moss', 22, 66, 28]]],
     ['kebun', 'The apple falls down. Hooray!', 'Apelnya jatuh. Hore!', [['c:moss-sorak', 30, 58, 38], ['🍎', 64, 80, 12], ['c:pip-terbang', 74, 42, 20]]],
     ['kebun', 'Now they eat together. Small friends are big helpers!', 'Sekarang mereka makan bersama. Teman kecil bisa sangat menolong!', [['c:moss-kunyah', 34, 58, 38], ['🍎', 58, 78, 12], ['c:pip-nyanyi', 76, 72, 22]]]] },
-  { id: 'layang', n: 'The Red Kite', id_: 'Layang-layang merah', w: '#3a9fc7', h: [
+  { id: 'layang', j: 'pohon', n: 'The Red Kite', id_: 'Layang-layang merah', w: '#3a9fc7', h: [
     ['kebun', 'Juno has a new red kite.', 'Juno punya layang-layang merah baru.', [['c:juno-sorak', 34, 62, 26], ['x:layang', 67, 42, 24]]],
     ['kebun', 'The wind is strong today. The kite flies very high.', 'Angin kencang hari ini. Layang-layangnya terbang tinggi sekali.', [['c:juno-dadah', 28, 66, 23], ['x:layang', 66, 22, 18]]],
     ['hutan', 'Oh no! The kite is in a tall tree.', 'Aduh! Layang-layangnya tersangkut di pohon tinggi.', [['x:pohon', 66, 42, 60], ['x:layang', 66, 24, 14], ['c:juno-sedih', 26, 68, 21]]],
     ['hutan', 'Juno is sad. She cannot climb the tree.', 'Juno sedih. Dia tidak bisa memanjat pohon itu.', [['c:juno-sedih', 48, 62, 28]]],
     ['hutan', '"Do not worry," says Moss. "I am very tall."', '"Jangan khawatir," kata Moss. "Aku tinggi sekali."', [['c:juno', 26, 68, 22], ['c:moss-dadah', 64, 56, 42]]],
     ['hutan', 'Moss takes the kite down. It is easy for him.', 'Moss menurunkan layang-layangnya. Mudah sekali baginya.', [['x:pohon', 72, 42, 60], ['c:moss-sorak', 44, 56, 40], ['x:layang', 60, 30, 15]]],
-    ['kebun', 'Thank you, Moss! Now they fly the kite together.', 'Terima kasih, Moss! Sekarang mereka bermain layang-layang bersama.', [['c:juno-sorak', 24, 68, 22], ['c:moss-sorak', 52, 60, 36], ['x:layang', 80, 22, 18]]]] }];
+    ['kebun', 'Thank you, Moss! Now they fly the kite together.', 'Terima kasih, Moss! Sekarang mereka bermain layang-layang bersama.', [['c:juno-sorak', 24, 68, 22], ['c:moss-sorak', 52, 60, 36], ['x:layang', 80, 22, 18]]]] },
+  { id: 'kotak', j: 'benih', n: 'What Is in the Box?', id_: 'Apa isi kotaknya?', w: '#e88f3f', h: [
+    ['kamar', 'Look! A big box.', 'Lihat! Kotak besar.', [['c:juno-omong', 26, 64, 22], ['x:tutup', 66, 72, 40]]],
+    ['kamar', 'What is in the box?', 'Apa isi kotaknya?', [['c:juno-pikir', 26, 64, 22], ['x:tutup', 66, 72, 40], ['❓', 66, 40, 13]]],
+    ['kamar', 'Is it a dog? No!', 'Seekor anjing? Bukan!', [['c:juno-pikir', 26, 64, 22], ['x:tutup', 66, 72, 40], ['🐕', 66, 40, 18]]],
+    ['kamar', 'Is it a ball? No!', 'Sebuah bola? Bukan!', [['c:juno-pikir', 26, 64, 22], ['x:tutup', 66, 72, 40], ['⚽', 66, 40, 16]]],
+    ['kamar', 'Shh! The box can move!', 'Sst! Kotaknya bisa bergerak!', [['c:juno-sedih', 22, 64, 22], ['x:tutup', 64, 66, 42], ['💨', 90, 74, 13]]],
+    ['kamar', 'One, two, three. Open!', 'Satu, dua, tiga. Buka!', [['c:juno-sorak', 24, 64, 24], ['x:buka', 66, 76, 50], ['✨', 66, 44, 18]]],
+    ['kamar', 'It is Moss! Surprise!', 'Ternyata Moss! Kejutan!', [['c:juno-sorak', 22, 66, 24], ['c:moss-sorak', 62, 52, 38], ['x:buka', 62, 84, 50], ['🎉', 88, 30, 14]]]] },
+  { id: 'cat', j: 'benih', n: 'Moss Can Paint', id_: 'Moss bisa melukis', w: '#7a5cc2', h: [
+    ['kebun', 'Moss has red paint.', 'Moss punya cat merah.', [['c:moss', 34, 58, 38], ['w:#e5383b', 70, 72, 22]]],
+    ['kebun', 'Red, red, red! A red flower.', 'Merah, merah, merah! Bunga merah.', [['c:moss-sorak', 30, 58, 38], ['🌺', 70, 66, 30]]],
+    ['kebun', 'Moss has yellow paint.', 'Moss punya cat kuning.', [['c:moss', 34, 58, 38], ['w:#ffd000', 70, 72, 22]]],
+    ['kebun', 'Yellow, yellow, yellow! A yellow sun.', 'Kuning, kuning, kuning! Matahari kuning.', [['c:moss-sorak', 30, 58, 38], ['☀️', 70, 40, 30]]],
+    ['kebun', 'Moss has blue paint. Oops!', 'Moss punya cat biru. Ups!', [['c:moss-bingung', 34, 58, 38], ['w:#2176d2', 66, 78, 26], ['w:#2176d2', 84, 66, 14]]],
+    ['kebun', 'Blue nose! Blue feet!', 'Hidung biru! Kaki biru!', [['c:moss-bingung', 48, 56, 42], ['w:#2176d2', 48, 46, 9], ['w:#2176d2', 40, 88, 13], ['w:#2176d2', 57, 88, 13]]],
+    ['kolam', 'Splash! Now Moss is clean.', 'Byur! Sekarang Moss bersih.', [['c:moss-sorak', 46, 56, 38], ['💦', 72, 58, 18]]]] },
+  { id: 'topi', j: 'tunas', n: 'A Hat for Elephant', id_: 'Topi untuk Gajah', w: '#12908a', h: [
+    ['kota', 'Elephant wants a new hat.', 'Gajah mau topi baru.', [['🐘', 44, 66, 46]]],
+    ['kota', 'This cap is too small.', 'Topi ini terlalu kecil.', [['🐘', 44, 68, 46], ['🧢', 34, 45, 10]]],
+    ['kota', 'This hat is too tall.', 'Topi ini terlalu tinggi.', [['🐘', 44, 72, 40], ['🎩', 35, 44, 22]]],
+    ['kota', 'Socks? No! Socks are for your feet.', 'Kaus kaki? Bukan! Kaus kaki untuk kakimu.', [['🐘', 40, 68, 44], ['🧦', 78, 66, 20]]],
+    ['kebun', 'Elephant is sad. She sits under a tree.', 'Gajah sedih. Dia duduk di bawah pohon.', [['x:pohon', 70, 42, 58], ['🐘', 44, 72, 38]]],
+    ['kebun', 'A butterfly sits on her head. Then two, then three!', 'Seekor kupu-kupu hinggap di kepalanya. Lalu dua, lalu tiga!', [['🐘', 48, 70, 46], ['🦋', 38, 42, 13], ['🦋', 50, 36, 13], ['🦋', 28, 36, 11]]],
+    ['kebun', 'It is the best hat in the world!', 'Ini topi terbaik di dunia!', [['🐘', 48, 70, 46], ['🦋', 38, 43, 13], ['🦋', 48, 39, 13], ['🦋', 30, 38, 12], ['❤️', 74, 34, 13]]]] },
+  { id: 'balon', j: 'tunas', n: 'Ten Balloons', id_: 'Sepuluh balon', w: '#c45386', h: [
+    ['kota', 'Pip has ten balloons.', 'Pip punya sepuluh balon.', [['c:pip', 50, 74, 22], ['10:🎈', 50, 36, 42]]],
+    ['kota', 'The wind blows. Up goes Pip!', 'Angin bertiup. Pip terbang naik!', [['c:pip-terbang', 48, 58, 20], ['10:🎈', 50, 26, 36], ['🌬️', 14, 46, 18]]],
+    ['kebun', 'He flies over the trees.', 'Dia terbang di atas pepohonan.', [['x:pohon', 22, 72, 32], ['x:pohon', 80, 76, 30], ['c:pip-terbang', 50, 48, 17], ['🎈', 46, 24, 14], ['🎈', 56, 24, 14]]],
+    ['malam', 'He flies over the moon!', 'Dia terbang melewati bulan!', [['c:pip-terbang', 40, 40, 17], ['🎈', 36, 17, 14], ['🎈', 46, 17, 14]]],
+    ['malam', 'Pop! Pop! Pop! Down comes Pip.', 'Dor! Dor! Dor! Pip turun.', [['c:pip-terbang', 46, 56, 20], ['💥', 34, 26, 15], ['💥', 58, 22, 15], ['🎈', 48, 30, 13]]],
+    ['kebun', 'Moss catches him. Soft and safe!', 'Moss menangkapnya. Empuk dan aman!', [['c:moss-sorak', 46, 58, 40], ['c:pip', 46, 20, 16]]],
+    ['kebun', 'Again, please!', 'Lagi, dong!', [['c:pip-nyanyi', 34, 68, 28], ['🎈', 60, 48, 17], ['c:moss-bingung', 82, 62, 28]]]] },
+  { id: 'hujan', j: 'tunas', n: 'The Little Cloud', id_: 'Awan kecil', w: '#2f8fb8', h: [
+    ['hujan', 'A little cloud is sad. She rains and rains.', 'Awan kecil sedih. Dia hujan terus.', [['🌧️', 50, 40, 40]]],
+    ['hujan', '"Go away, rain!" says the cat.', '"Pergilah, hujan!" kata kucing.', [['🌧️', 34, 32, 32], ['🐈', 70, 76, 26]]],
+    ['hujan', '"Go away, rain!" says the bird.', '"Pergilah, hujan!" kata burung.', [['🌧️', 34, 32, 32], ['🐦', 70, 76, 22]]],
+    ['hujan', 'But the frog is happy. "I love rain!"', 'Tetapi katak senang. "Aku suka hujan!"', [['🌧️', 34, 32, 32], ['🐸', 68, 74, 26], ['❤️', 86, 52, 11]]],
+    ['hujan', '"We love you, too!" say the flowers.', '"Kami juga sayang kamu!" kata bunga-bunga.', [['🌧️', 50, 30, 30], ['🌺', 26, 78, 20], ['🌻', 50, 76, 22], ['🌷', 74, 78, 20]]],
+    ['kebun', 'The little cloud smiles. Here comes the sun!', 'Awan kecil tersenyum. Matahari datang!', [['☁️', 40, 34, 30], ['☀️', 72, 30, 24]]],
+    ['kebun', 'Look up! A beautiful rainbow!', 'Lihat ke atas! Pelangi yang indah!', [['🌈', 50, 38, 48], ['🐸', 26, 80, 18], ['🐈', 50, 80, 19], ['🐦', 74, 80, 16]]]] },
+  { id: 'kunci', j: 'pohon', n: 'The Lost Key', id_: 'Kunci yang hilang', w: '#458a5f', h: [
+    ['kota', 'Juno is at her door, but she does not have her key.', 'Juno di depan pintunya, tetapi dia tidak membawa kuncinya.', [['🚪', 66, 58, 30], ['c:juno-sedih', 34, 64, 24]]],
+    ['kota', '"Where is my key?" she asks. Moss wants to help.', '"Di mana kunciku?" tanyanya. Moss mau membantu.', [['c:juno-pikir', 26, 66, 23], ['c:moss-dadah', 66, 56, 40]]],
+    ['kota', 'They look in her bag. They see a book, but no key.', 'Mereka mencari di tasnya. Ada buku, tetapi tidak ada kunci.', [['🎒', 40, 64, 30], ['📕', 68, 66, 20]]],
+    ['kebun', 'They look under the bench. They see a sleepy cat, but no key.', 'Mereka mencari di bawah bangku. Ada kucing mengantuk, tetapi tidak ada kunci.', [['x:bangku', 50, 62, 56], ['🐈', 50, 80, 20]]],
+    ['hutan', 'Then Pip sings in a tree. Something in his nest is shining!', 'Lalu Pip bernyanyi di pohon. Ada yang berkilau di sarangnya!', [['x:pohon', 58, 42, 64], ['c:pip-nyanyi', 54, 26, 17], ['✨', 74, 30, 11]]],
+    ['hutan', '"Is this your key? I am sorry! I thought it was a star."', '"Ini kuncimu? Maaf! Aku kira itu bintang."', [['c:pip', 38, 64, 30], ['🔑', 66, 58, 20]]],
+    ['kota', 'Juno laughs and opens the door. "Come in! Let’s eat cake."', 'Juno tertawa dan membuka pintu. "Masuk! Ayo makan kue."', [['c:juno-sorak', 24, 66, 24], ['c:moss-sorak', 56, 58, 36], ['🍰', 86, 76, 17]]]] },
+  { id: 'kue', j: 'pohon', n: 'Moss Makes a Cake', id_: 'Moss membuat kue', w: '#e88f3f', h: [
+    ['dapur', 'It is Juno’s birthday. Moss wants to make a cake.', 'Hari ini ulang tahun Juno. Moss mau membuat kue.', [['c:moss-dadah', 46, 56, 40]]],
+    ['dapur', 'He needs two eggs, some milk and a banana.', 'Dia perlu dua telur, susu, dan pisang.', [['2:🥚', 24, 72, 22], ['🥛', 50, 70, 19], ['🍌', 76, 72, 22]]],
+    ['dapur', 'He is very hungry, so he eats the banana.', 'Dia sangat lapar, jadi dia memakan pisangnya.', [['c:moss-kunyah', 46, 56, 40], ['🍌', 62, 66, 13]]],
+    ['dapur', 'Then he drinks the milk. Oh no! What can he do now?', 'Lalu dia minum susunya. Aduh! Sekarang bagaimana?', [['c:moss-bingung', 46, 56, 40], ['🥛', 78, 76, 14]]],
+    ['dapur', 'His friends come to help. They bring apples, milk and flour.', 'Teman-temannya datang membantu. Mereka membawa apel, susu, dan tepung.', [['🐘', 24, 66, 32], ['🍎', 46, 78, 13], ['🐒', 62, 70, 22], ['🥛', 78, 76, 13], ['c:pip-terbang', 82, 34, 16]]],
+    ['dapur', 'They mix, they bake and they wait. It smells so good!', 'Mereka mengaduk, memanggang, dan menunggu. Harum sekali!', [['c:moss-buka', 34, 56, 38], ['🥣', 72, 72, 24]]],
+    ['kota', '"Happy birthday, Juno!" The cake is not perfect, but the party is.', '"Selamat ulang tahun, Juno!" Kuenya tidak sempurna, tetapi pestanya sempurna.', [['c:juno-sorak', 24, 66, 24], ['🎂', 50, 74, 26], ['c:moss-sorak', 78, 58, 34], ['🎉', 50, 28, 14]]]] },
+  { id: 'kereta', j: 'pohon', n: 'The Night Train', id_: 'Kereta malam', w: '#3d4f9f', h: [
+    ['kamar', 'Last night, Juno heard a sound. Choo, choo!', 'Tadi malam, Juno mendengar suara. Tut, tut!', [['c:juno-pikir', 46, 64, 25], ['🎵', 74, 36, 12]]],
+    ['malam', 'She looked outside. There was a train in the garden!', 'Dia melihat ke luar. Ada kereta di halaman!', [['🚂', 50, 70, 44]]],
+    ['malam', 'The driver was an old owl. "Where do you want to go?" he asked.', 'Masinisnya burung hantu tua. "Kamu mau ke mana?" tanyanya.', [['🚂', 34, 70, 36], ['🦉', 74, 62, 28]]],
+    ['malam', '"To the stars, please!" said Juno. The train went up and up.', '"Ke bintang!" kata Juno. Keretanya naik dan naik.', [['🚂', 44, 44, 36], ['⭐', 78, 26, 12], ['⭐', 20, 24, 9], ['⭐', 66, 68, 8]]],
+    ['malam', 'They drank hot milk on the moon and played with a small star.', 'Mereka minum susu hangat di bulan dan bermain dengan bintang kecil.', [['c:juno-sorak', 40, 62, 24], ['🥛', 62, 76, 12], ['🌟', 74, 48, 20]]],
+    ['kamar', 'In the morning, Juno woke up in her bed. Was it a dream?', 'Pagi harinya, Juno bangun di tempat tidurnya. Apakah itu mimpi?', [['p:sleep', 48, 66, 44], ['❓', 76, 34, 12]]],
+    ['kamar', 'Then she saw a little star on her chair. It was still warm.', 'Lalu dia melihat bintang kecil di kursinya. Masih hangat.', [['c:juno-omong', 28, 64, 24], ['🪑', 68, 68, 30], ['🌟', 67, 56, 14]]]] }];
 // spoken help: [english, indonesian]
 export const UCAP = {
-  halo: ['Hello! I am Juno. Let’s play in English!', 'Halo! Aku Juno. Ayo belajar bahasa Inggris!'], dengar: ['Listen, then tap the picture!', 'Dengarkan, lalu ketuk gambarnya!'], kenal: ['A new word! Listen, then say it.', 'Kata baru! Dengarkan, lalu tirukan.'], balon: ['Pop the balloons I say!', 'Pecahkan balon yang aku sebut!'], suap: ['Moss is hungry! Give him the food he wants.', 'Moss lapar! Beri makanan yang dia minta.'], kartu: ['Turn the cards. Find the same ones!', 'Buka kartunya. Cari yang sama!'], jejak: ['Follow the line with your finger.', 'Ikuti garisnya dengan jarimu.'], awal: ['Which picture starts with this letter?', 'Gambar mana yang dimulai dengan huruf ini?'], hurufmana: ['Listen, then tap the letter!', 'Dengarkan, lalu ketuk hurufnya!'], eja: ['Put the letters in order.', 'Susun hurufnya menjadi kata.'], susun: ['Listen, then build the sentence.', 'Dengarkan, lalu susun kalimatnya.'], isi: ['Choose the right word.', 'Pilih kata yang tepat.'], baca: ['Read the word, then tap the picture.', 'Baca katanya, lalu pilih gambarnya.'], arti: ['Which one matches the sentence?', 'Pilih yang cocok dengan kalimatnya.'], telur: ['Great! You got an egg. Tap the egg!', 'Hebat! Kamu dapat telur. Ketuk telurnya!'], pulau: ['This is your park! Tap the animals.', 'Ini tamanmu! Ketuk hewannya.'], besar: ['Moss has some questions. Ready?', 'Moss punya beberapa pertanyaan. Siap?'], istirahat: ['Moss is sleepy. Let’s take a break!', 'Moss mengantuk. Kita istirahat dulu, yuk!'], selesai: ['Lesson finished. You are great!', 'Pelajaran selesai. Kamu hebat!'], kado: ['A present for you!', 'Ada hadiah untukmu!'], rahasia: ['Here is a little tip.', 'Ada rahasia kecil. Baca, yuk!'], cerita: ['Let’s read a story!', 'Ayo dengarkan cerita!'], siapa: ['Who is playing today?', 'Siapa yang mau belajar?'], pilihgambar: ['Choose your picture.', 'Pilih gambarmu.'] };
+  halo: ['Hello! I am Juno. Let’s play in English!', 'Halo! Aku Juno. Ayo belajar bahasa Inggris!'], dengar: ['Listen, then tap the picture!', 'Dengarkan, lalu ketuk gambarnya!'], kenal: ['A new word! Listen, then say it.', 'Kata baru! Dengarkan, lalu tirukan.'], balon: ['Pop the balloons I say!', 'Pecahkan balon yang aku sebut!'], suap: ['Moss is hungry! Give him the food he wants.', 'Moss lapar! Beri makanan yang dia minta.'], kartu: ['Turn the cards. Find the same ones!', 'Buka kartunya. Cari yang sama!'], jejak: ['Follow the line with your finger.', 'Ikuti garisnya dengan jarimu.'], awal: ['Which picture starts with this letter?', 'Gambar mana yang dimulai dengan huruf ini?'], hurufmana: ['Listen, then tap the letter!', 'Dengarkan, lalu ketuk hurufnya!'], eja: ['Put the letters in order.', 'Susun hurufnya menjadi kata.'], susun: ['Listen, then build the sentence.', 'Dengarkan, lalu susun kalimatnya.'], isi: ['Choose the right word.', 'Pilih kata yang tepat.'], baca: ['Read the word, then tap the picture.', 'Baca katanya, lalu pilih gambarnya.'], arti: ['Which one matches the sentence?', 'Pilih yang cocok dengan kalimatnya.'], telur: ['Great! You got an egg. Tap the egg!', 'Hebat! Kamu dapat telur. Ketuk telurnya!'], pulau: ['This is your park! Tap the animals.', 'Ini tamanmu! Ketuk hewannya.'], besar: ['Moss has some questions. Ready?', 'Moss punya beberapa pertanyaan. Siap?'], istirahat: ['Moss is sleepy. Let’s take a break!', 'Moss mengantuk. Kita istirahat dulu, yuk!'], selesai: ['Lesson finished. You are great!', 'Pelajaran selesai. Kamu hebat!'], kado: ['A present for you!', 'Ada hadiah untukmu!'], rahasia: ['Here is a little tip.', 'Ada rahasia kecil. Baca, yuk!'], cerita: ['Let’s read a story!', 'Ayo dengarkan cerita!'], siapa: ['Who is playing today?', 'Siapa yang mau belajar?'], pilihgambar: ['Choose your picture.', 'Pilih gambarmu.'], main: ['Let’s play a game!', 'Ayo bermain!'], cocok: ['Match the cards! Drag each card to its partner.', 'Cocokkan kartu! Geser setiap kartu ke pasangannya.'], cari: ['Hide and seek! Listen, then find the animals.', 'Petak umpet! Dengarkan, lalu temukan hewannya.'], terbang: ['Move your finger. Pip will follow you!', 'Gerakkan jarimu. Pip akan mengikutimu!'], toko: ['Welcome to the shop! Give the animals what they want.', 'Selamat datang di toko! Berikan yang diminta para hewan.'], lagu: ['Listen, then say it with the music!', 'Dengarkan, lalu ucapkan bersama musiknya!'], jawab: ['Choose your answer.', 'Pilih jawabanmu.'], giliran: ['Now you say it!', 'Sekarang giliranmu!'], sunyi: ['I cannot hear you. Let’s try one more time!', 'Aku belum mendengarmu. Coba sekali lagi, yuk!'], putar: ['Listen! This is our talk.', 'Dengarkan! Ini obrolan kita.'] };
 export const PUJI = ['Great job!', 'Well done!', 'Awesome!', 'Yes!', 'You did it!', 'Perfect!', 'Super!', 'Good listening!'], AYO = ['Try again!', 'Almost!', 'Listen again.'];
 export const unit = id => UNIT.find(u => u.id === id), bersih = s => s.replace(/[[\]]/g, '');
 export const kata = u => u.w || (u.huruf || []).map(h => h.slice(1));

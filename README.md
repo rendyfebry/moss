@@ -2,8 +2,11 @@
 
 A web game that teaches English to children aged 3 to 12 whose first language is not English. Help text is English or Indonesian.
 
-- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 14 kinds of activity, 4 read-along stories
-- Progress is kept only on the device. No account, ads, purchases or tracking. The "Say it" recording is played back once and discarded.
+- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 15 kinds of activity (tracing, spelling, zigzag cards to match by dragging, …)
+- 3 games (hide and seek, Pip's flight, animal shop), 6 songs, 6 short talks with the characters, 12 read-along stories
+- Layouts for phones and for tablets in both directions; can be added to the iPad home screen
+- Parents can share a picture of the progress or the park. The nickname is left off unless they turn it on
+- Progress is kept only on the device. No account, ads, purchases or tracking. Voice recordings stay in memory: "Say it" is played back once, a talk is played back at its end, then both are gone.
 - Plain HTML, CSS and JavaScript in `public/`. No build step. Works offline once saved from the parents' page.
 
 ## Run and deploy
@@ -16,10 +19,11 @@ cd public && python3 -m http.server 8000
 
 ## Content
 
-Units, sentences, tips and stories: `public/js/kurikulum.js`. After a change, run `node tools/daftar.mjs`, then:
+Units, sentences, tips and stories: `public/js/kurikulum.js`. Games, songs and talks: `public/js/bahan.js`. After a change, run `node tools/daftar.mjs`, then:
 
-- `node tools/seni.mjs` draws all pictures (`tools/tokoh.mjs` holds the characters) and `node tools/ikon.mjs` the app icon
+- `node tools/seni.mjs` draws all pictures (`tools/tokoh.mjs` holds the characters) and `node tools/ikon.mjs` the app icon and the link preview
 - `python tools/suara.py 0 1` records missing voice lines, `python tools/kemas.py` packs them
+- `python tools/lagu.py [song id]` renders the songs (music and chanting are made from scratch)
 
 The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Kokoro and Whisper models and the npm package `@iconify-json/noto`.
 

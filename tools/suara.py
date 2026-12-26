@@ -16,13 +16,15 @@ def rapi(a,sr=24000):
     r=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); return np.clip(a*min(.13/r,.97/np.abs(a).max()),-1,1)
 jobs=[('en',t) for l in L['en'].values() for t in l]+[x for a,b in L['petunjuk'].values() for x in (('en',a),('id',b))]
 R={'en':mk('en'),'id':mk('id')}; out=open(f'klip/log{P}.jsonl','a'); done={json.loads(l)['f'] for n in range(4) if os.path.exists(f'klip/log{n}.jsonl') for l in open(f'klip/log{n}.jsonl')}
+LAKON={'moss':[('am_puck',.85),('am_puck',.95),('am_fenrir',.9),('am_michael',.85)],'pip':[('af_nova',.8),('af_nova',.88),('af_bella',.8),('af_sarah',.8)],'anak':[('af_sarah',.85),('af_bella',.85),('af_kore',.85),('af_heart',.85)]}  # who speaks in the talks
 for bhs,t in jobs[P::N]:
     f=hashlib.md5((bhs+t).encode()).hexdigest()[:12]
     if f in done and os.path.exists(f'klip/{f}.wav'): continue
     best=None; pendek=len(t.split())<3
-    for v,sp in ([('af_heart',.85),('af_heart',.95),('af_heart',.75),('af_bella',.85),('af_sarah',.85),('af_bella',.75)] if bhs=='en' else [('ef_dora',.95),('if_sara',.95),('pf_dora',.95)]):
+    for v,sp in (LAKON.get(L['lakon'].get(t),[('af_heart',.85),('af_heart',.95),('af_heart',.75),('af_bella',.85),('af_sarah',.85),('af_bella',.75)]) if bhs=='en' else [('ef_dora',.95),('if_sara',.95),('pf_dora',.95)]):
         if bhs=='en': a,sr=k.create((t if t[-1] in '.!?' else t+'.'),voice=v,speed=sp,lang='en-us')
         else: a,sr=k.create(phonemize(t,language='id',backend='espeak',preserve_punctuation=True,with_stress=True).strip(),voice=v,speed=sp,is_phonemes=True)
+        if bhs=='en' and L['lakon'].get(t)=='pip': a=np.interp(np.arange(0,len(a),1.14),np.arange(len(a)),a)  # Pip is small: a higher voice
         a=rapi(a); h=dengar(R[bhs],a,sr); q=difflib.SequenceMatcher(None,norm(t).replace(' ',''),norm(h).replace(' ','')).ratio()
         if norm(h) in SAMA.get(norm(t),[]): q=1.0
         if best is None or q>best[0]+.02: best=(q,a,h,v,sp)
