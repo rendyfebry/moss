@@ -3,8 +3,9 @@
 //   4-6  : letters and sounds; written words may be on the screen, but they are always spoken and never needed to answer
 //   7-12 : reading, spelling and sentences
 // Every round for these ages also has a thread of phonics (and of letters, from 3 years on) mixed in between its own steps.
+// and two or three steps without a right or wrong answer: remember a word and say it, and act a word out with Moss.
 // Rules: no question twice in a round, no activity or word twice in a row when it can be avoided, and what came up lately comes up last.
-import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
+import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { sisip } from './speak-and-move.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
 let X; export const pasang = x => X = x;
 const IDS = K.JENJANG.map(j => j.id), tk = j => IDS.indexOf(j); export const layak = u => tk(u.j) <= tk(X.P().j);
 // with English-only help these topics have no pictures that settle the meaning, so fill-in questions replace the matching ones
@@ -32,7 +33,7 @@ function kartuCocok(u, r, ws) { const W = K.kata(u), C = (m, x) => x.length === 
   if (u.id === 'sifat' && r) pil.push(() => C('lawan', acak([['big', 'small'], ['hot', 'cold'], ['fast', 'slow'], ['new', 'old']]).slice(0, 3).map(l => acak(l).map(n => W.find(w => w[0] === n))))); return segar(pil.map((f, i) => [u.id + i, f]), 1, 'cocok')[0][1](); }
 
 // what a step is really about: tracing "a" and picking the ant belong together, and so do a word and a sentence with that word
-const pokok = q => q.t === 'bunyi' ? [q.g, ...q.ws.map(w => w[0])] : q.t === 'bunyihuruf' ? [q.g] : q.t === 'bunyiawal' ? [q.w[0], q.g] : q.h ? [q.h[0], q.h[1]] : q.w ? [q.w[0]] : q.k ? [q.k] : q.t === 'cocok' || q.t === 'kartu' || q.t === 'urut' ? (q.ws || q.hs).flatMap(x => q.hs ? [x[0], x[1]] : [x.en || x[0]]) : q.s ? [q.s.en] : [], RAMAI = ['kartu', 'hilang', 'urut', 'cocok'];
+const pokok = q => q.t === 'ingat' ? q.ws.map(w => w[0]) : q.t === 'tiru' ? [q.w?.[0] || q.p] : q.t === 'bunyi' ? [q.g, ...q.ws.map(w => w[0])] : q.t === 'bunyihuruf' ? [q.g] : q.t === 'bunyiawal' ? [q.w[0], q.g] : q.h ? [q.h[0], q.h[1]] : q.w ? [q.w[0]] : q.k ? [q.k] : q.t === 'cocok' || q.t === 'kartu' || q.t === 'urut' ? (q.ws || q.hs).flatMap(x => q.hs ? [x[0], x[1]] : [x.en || x[0]]) : q.s ? [q.s.en] : [], RAMAI = ['kartu', 'hilang', 'urut', 'cocok'];
 const memuat = (s, w) => s.includes(' ') && w.length > 2 && !w.includes('.') && new RegExp(`\\b${w}\\b`, 'i').test(s);
 // 0 = different things, 1 = a card game that includes the word, 3 = the same thing again
 export function mirip(a, b) { if (!a || !b) return 0; if (a.t === 'besar') a = a.qs.at(-1); if (b.t === 'besar') b = b.qs[0]; const x = pokok(a), y = pokok(b); if (!x.some(m => y.some(n => m === n || memuat(m, n) || memuat(n, m)))) return 0; return [a, b].some(q => ['kartu', 'urut', 'cocok'].includes(q.t)) ? 1 : 3; }
@@ -52,7 +53,7 @@ function anyam(l, u, r) { const [F, akhir] = untai(u, r, K.kata(u)); if (!F.leng
   for (let n = 0; n < 2; n++) { const i = b.findLastIndex((q, i) => i > 1 && LATIH.includes(q.t) && [...b.filter(x => x !== q && !['kenal', 'jejak'].includes(x.t)), ...(z?.qs || [])].some(x => mirip(x, q))); if (i > 0) b = b.filter((q, k) => k !== i); }
   let o = null, m = 1e9; for (let k = 0; k < 60 && m; k++) { const p = acak([...b.keys()].slice(1).concat(b.length)).slice(0, F.length).sort((x, y) => x - y), s = []; let n = 0; b.forEach((q, i) => { const f = p.indexOf(i); if (f >= 0) s.push(F[f]); s.push(q); }); if (p.at(-1) === b.length) s.push(F[p.length - 1]); for (let i = 1; i < p.length; i++) n += p[i] - p[i - 1] < 2; n += dekat(s); if (n < m) { m = n; o = s; } }
   if (z && akhir) z.qs = [...z.qs.slice(0, -1), akhir]; return z ? [...o, z] : o; }
-export function soal(u, r) { return terbaik(12, () => { const l = u ? anyam(rakit(u, r), u, r) : rakit(u, r), z = l.at(-1); if (z?.t === 'besar') z.qs = tata(z.qs, l.slice(0, -1)); return l; }, dekat); }
+export function soal(u, r) { return terbaik(12, () => { const l = sisip(u ? anyam(rakit(u, r), u, r) : rakit(u, r), u, r, { j: X.P().j, mirip, dekat }), z = l.at(-1); if (z?.t === 'besar') z.qs = tata(z.qs, l.slice(0, -1)); return l; }, dekat); }
 // how close the same things are in a whole round; 0 = nothing comes back right away
 const dekat = l => { const f = l.flatMap(q => q.t === 'besar' ? q.qs : [q]); let n = 0; for (let i = 1; i < f.length; i++) n += mirip(f[i - 1], f[i]) * 3 + (i > 1 && mirip(f[i - 2], f[i]) > 1) + (f[i].t === f[i - 1].t && !['kenal', 'jejak'].includes(f[i].t)) * 3; return n; };
 function rakit(u, r) { const st = mulaiSt(), j = X.P().j;

@@ -2,4 +2,4 @@
 import { createHash } from 'crypto'; import { readdirSync, readFileSync, writeFileSync } from 'fs';
 const P = new URL('../public/', import.meta.url).pathname, cap = d => { const h = createHash('md5'); for (const f of readdirSync(P + d).sort()) h.update(f).update(readFileSync(P + d + '/' + f)); return h.digest('hex').slice(0, 8); }, A = cap('audio'), G = cap('images');
 writeFileSync(P + 'js/version.js', `// written by tools/stamp.mjs\nconst V = { audio: '${A}', images: '${G}' };\nexport const berkas = f => f + '?v=' + V[f.split('/')[0]];\n`);
-let s = readFileSync(P + 'sw.js', 'utf8'); s = s.replace(/const V = '[^']*'/, `const V = 'hello-moss-${A}-${G}'`).replace(/audio\/index\.json(\?v=\w+)?/, 'audio/index.json?v=' + A).replace(/(images\/\d\.json)(\?v=\w+)?/g, '$1?v=' + G); writeFileSync(P + 'sw.js', s); console.log('sounds', A, 'pictures', G);
+let s = readFileSync(P + 'sw.js', 'utf8'); s = s.replace(/const V = '[^']*'/, `const V = 'hello-moss-${A}-${G}'`).replace(/(audio\/[\w-]+\.(?:json|mp3))(\?v=\w+)?/g, '$1?v=' + A).replace(/(images\/\d\.json)(\?v=\w+)?/g, '$1?v=' + G); writeFileSync(P + 'sw.js', s); console.log('sounds', A, 'pictures', G);
