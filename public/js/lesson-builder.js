@@ -3,7 +3,7 @@
 //   4-6  : letters and sounds; written words may be on the screen, but they are always spoken and never needed to answer
 //   7-12 : reading, spelling and sentences
 // Rules: no question twice in a round, no activity or word twice in a row when it can be avoided, and what came up lately comes up last.
-import * as K from './kurikulum.js'; import { BARANG, acak, ambil, segar, terbaik } from './latihan.js';
+import * as K from './curriculum.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
 let X; export const pasang = x => X = x;
 const IDS = K.JENJANG.map(j => j.id), tk = j => IDS.indexOf(j); export const layak = u => tk(u.j) <= tk(X.P().j);
 // with English-only help these topics have no pictures that settle the meaning, so fill-in questions replace the matching ones

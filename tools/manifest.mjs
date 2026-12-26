@@ -1,6 +1,6 @@
-// Lists every sound and picture the app needs -> daftar.json
-import * as K from '../public/js/kurikulum.js'; import * as B from '../public/js/bahan.js'; import * as R from '../public/js/remaja-isi.js'; import fs from 'fs';
-const en = {}, add = (g, t) => { if (!Object.values(en).some(l => l.includes(t))) (en[g] ||= []).push(t); }, G = [new Set(), new Set(), new Set(), new Set(), new Set()], punya = g => G.some(s => s.has(g)), pic = (n, s) => { s = s.replace(/^(in|on|under|big|small|\d+):/, ''); if (/^([nh]:|p:aku|c:aku|c:teman)/.test(s) || s === 'fam' || punya(s)) return; G[n].add(s); };
+// Lists every sound and picture the app needs -> manifest.json
+import * as K from '../public/js/curriculum.js'; import * as B from '../public/js/game-content.js'; import * as R from '../public/js/teen-content.js'; import { FILES } from '../public/js/audio-files.js'; import fs from 'fs';
+const en = {}, add = (g, t) => { if (!Object.values(en).some(l => l.includes(t))) (en[g] ||= []).push(t); }, G = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set()], punya = g => G.some(s => s.has(g)), pic = (n, s) => { s = s.replace(/^(in|on|under|big|small|\d+):/, ''); if (/^([nh]:|p:aku|c:aku|c:teman)/.test(s) || s === 'fam' || punya(s)) return; G[n].add(s); };
 ['c:moss', 'c:moss-sorak', 'c:moss-dadah', 'c:moss-buka', 'c:moss-kunyah', 'c:moss-bingung', 'c:moss-tidur', 'c:juno', 'c:juno-dadah', 'c:juno-sorak', 'c:juno-pikir', 'c:juno-omong', 'c:juno-sedih', 'c:pip', 'c:pip-terbang', 'c:pip-nyanyi', 'p:boy', 'p:girl', 'p:kid3', 'p:kid4', 'p:kid5', 'p:kid6', '🐼', '🦊', '🎁', '🥚', '🐣', '⭐', '🌱', '🌳', '📖'].forEach(g => pic(0, g)); ['🐜', '🏠', 'x:dalam', 'x:buka', 'x:tutup'].forEach(g => pic(2, g));
 const LAMA = ['telur', 'malam', 'apel', 'layang'];
 for (const p of [...K.PUJI, ...K.AYO]) add('umum', p); for (const u of K.UNIT) add('umum', u.e.replace(/^Letters.*/, 'Letters') + (/[?!]$/.test(u.e) ? '' : '.'));
@@ -15,4 +15,6 @@ for (const u of R.UNIT_R) { for (const d of u.d) { add(u.id, R.sebutan(d[0])); a
 // reading speed per group: slow for the little ones, close to natural for teenagers
 const laju = {}, jenjang = new Map(K.UNIT.map(u => [u.id, u.j])); for (const c of K.CERITA) jenjang.set('cerita-' + c.id, c.j); for (const g of Object.keys(en)) laju[g] = /^(teks-|obrolan-|)[ra]-/.test(g) || g === 'kota' ? (/^(teks-|obrolan-|)r-/.test(g) ? .85 : .92) : jenjang.get(g) === 'pohon' ? .76 : .66;
 const lagu = {}; for (const l of B.LAGU) for (const b of l.b) { pic(4, b[2]); for (const [, t] of b[0]) (lagu[l.id] ||= []).includes(t) || lagu[l.id].push(t); }
-fs.writeFileSync(new URL('daftar.json', import.meta.url), JSON.stringify({ en, laju, lagu, lakon, petunjuk: K.UCAP, gambar: G.map(s => [...s]) })); console.log(Object.values(en).flat().length, 'clips', G.map(s => s.size).join('+'), 'pictures', Object.keys(K.UCAP).length, 'prompts');
+// group 5: pictures only teenagers need
+for (const g of [...R.UNIT_R.map(u => u.i), ...R.KOTA.map(k => k[1]), '⚡', '🎯', '🧩', ...R.OBROLAN_R.flatMap(o => o.h.flatMap(h => h[1].map(a => a[1])))]) pic(5, g);
+fs.writeFileSync(new URL('manifest.json', import.meta.url), JSON.stringify({ files: FILES, en, laju, lagu, lakon, petunjuk: K.UCAP, gambar: G.map(s => [...s]) })); console.log(Object.values(en).flat().length, 'clips', G.map(s => s.size).join('+'), 'pictures', Object.keys(K.UCAP).length, 'prompts');

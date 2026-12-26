@@ -5,7 +5,9 @@ const k = s => s.trim().split('\n').map(l => l.split('|').map(x => x.trim()));
 export const JENJANG = [
   { id: 'benih', s: 0, u: '3–4', en: 'Listening and first words. No reading needed.' },
   { id: 'tunas', s: 0, u: '4–6', en: 'Letters, sounds and more words.' },
-  { id: 'pohon', s: 1, u: '7–12', en: 'Reading, spelling and sentences.' }];
+  { id: 'pohon', s: 1, u: '7–12', en: 'Reading, spelling and sentences.' },
+  { id: 'smp', s: 2, u: '13–15', en: 'Junior high (SMP): everyday English, grammar and short texts.', nama: 'Junior high' },
+  { id: 'sma', s: 2, u: '16–18', en: 'Senior high (SMA): opinions, work, science and longer texts.', nama: 'Senior high' }];
 export const UNIT = [
   { id: 'hewan', e: 'Animals at home', j: 'benih', n: 'Hewan di rumah', w: k(`cat|kucing|🐈
 dog|anjing|🐕

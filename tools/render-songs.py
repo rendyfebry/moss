@@ -1,10 +1,10 @@
-# Renders the songs: Juno chants each line on the beat, a small choir answers, over music made here from scratch -> public/suara/lagu-*.mp3 + lagu.json
+# Renders the songs: Juno chants each line on the beat, a small choir answers, over music made here from scratch -> public/audio/lagu-*.mp3 + lagu.json
 import os,json,subprocess,hashlib,sys,re
 D=os.environ.get('MOSS_DATA','/home/user/moss-data'); H=os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0,D)
 import numpy as np, soundfile as sf, onnxruntime as ort
 from kokoro_onnx import Kokoro
 SR=24000; o=ort.SessionOptions(); o.intra_op_num_threads=2; k=Kokoro.from_session(ort.InferenceSession('kokoro.onnx',o,providers=['CPUExecutionProvider']),'voices.bin'); os.makedirs('lagu',exist_ok=True)
-S=json.loads(subprocess.check_output(['node','-e',"import('%s/../public/js/bahan.js').then(b=>console.log(JSON.stringify(b.LAGU)))"%H]))
+S=json.loads(subprocess.check_output(['node','-e',"import('%s/../public/js/game-content.js').then(b=>console.log(JSON.stringify(b.LAGU)))"%H]))
 hz=lambda m:440*2**((m-69)/12); rng=np.random.default_rng(5)
 def rapi(a):
     i=np.where(np.abs(a)>.004)[0]; a=a[max(0,i[0]-200):i[-1]+1500].copy(); a[-900:]*=np.linspace(1,0,900); v=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); return np.clip(a*.15/v,-1,1)
@@ -34,7 +34,7 @@ def drum(v): n=int(.22*SR); t=np.arange(n)/SR; return v*np.sin(6.283*(52*t+24*(1
 def tepuk(v): n=int(.13*SR); t=np.arange(n)/SR; w=np.diff(rng.uniform(-1,1,n+1)); return v*w*(np.exp(-t*38)+.7*np.exp(-np.abs(t-.012)*220))
 def krincing(v): n=int(.06*SR); return v*np.diff(rng.uniform(-1,1,n+1))*np.exp(-np.arange(n)/SR*70)
 AK=[[0,7,9,5],[0,5,0,7],[0,9,5,7],[0,5,9,7],[0,7,5,7],[0,5,7,5]]; AS=[60,62,65,57,60,62]; MIN={9}
-PIL=sys.argv[1:]; F=H+'/../public/suara/lagu.json'; out=json.load(open(F)) if PIL else {}  # song ids to render again, or none for all
+PIL=sys.argv[1:]; F=H+'/../public/audio/songs.json'; out=json.load(open(F)) if PIL else {}  # song ids to render again, or none for all
 for L in S:
     if PIL and L['id'] not in PIL: continue
     b=60/L['bpm']; root=AS[L['nada']]; pr=AK[L['nada']]; n=len(L['b']); jd=4; baris=[8+8*i+(8 if n==8 and i>=4 else 0) for i in range(n)]; tot=baris[-1]+8+4
@@ -70,6 +70,6 @@ for L in S:
     e=np.convolve(np.abs(vok),np.ones(2400)/2400,'same'); duk=1-.42*np.clip(e/.05,0,1); y=vok*.95+mus*duk*.9; r=np.zeros(N); 
     for d_,g in ((.029,.09),(.047,.07),(.071,.05)): q=int(d_*SR); r[q:]+=y[:-q]*g
     y=np.tanh((y+r)*1.15)/1.05; y[-12000:]*=np.linspace(1,0,12000); sf.write('lagu/z.wav',y,SR); sf.write(f"lagu/{L['id']}.wav",y,SR); sf.write(f"lagu/{L['id']}-vok.wav",vok,SR)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','lagu/z.wav','-c:a','libmp3lame','-b:a','64k',f"{H}/../public/suara/lagu-{L['id']}.mp3"],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','lagu/z.wav','-c:a','libmp3lame','-b:a','64k',f"{H}/../public/audio/lagu-{L['id']}.mp3"],check=True)
     out[L['id']]=dict(b=round(b,5),m=baris,n=tot,d=round(N/SR,2)); print(L['id'],round(N/SR,1),'s peak',round(float(np.abs(y).max()),2),'squeezed',lapor,flush=True)
 json.dump(out,open(F,'w'))

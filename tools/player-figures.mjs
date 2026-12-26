@@ -1,7 +1,7 @@
-// Draws the player's own figure for each profile picture, at three ages (0: 3-6, 1: 7-12, 2: teenager) -> public/gambar/anak-*.json.
-// Only the chosen one is loaded. Little Juno is in gambar/0.json. MOSS_DATA as in seni.mjs.
-import { lukis, lembar } from './kertas.mjs'; import { semuaGerak } from './tokoh.mjs'; import fs from 'fs';
-const D = (process.env.MOSS_DATA || '/home/user/moss-data') + '/f2/', d = fs.readdirSync(D).find(x => x.startsWith('iconify-json-noto') && !x.endsWith('tgz')), I = JSON.parse(fs.readFileSync(`${D}${d}/package/icons.json`)).icons, PB = new URL('../public/gambar/', import.meta.url).pathname, muka = { panda: I['panda']?.body, fox: I['fox']?.body };
+// Draws the player's own figure for each profile picture, at three ages (0: 3-6, 1: 7-12, 2: teenager) -> public/images/player-*.json.
+// Only the chosen one is loaded. Little Juno is in images/0.json. MOSS_DATA as in artwork.mjs.
+import { lukis, lembar } from './paper.mjs'; import { semuaGerak } from './characters.mjs'; import fs from 'fs';
+const D = (process.env.MOSS_DATA || '/home/user/moss-data') + '/f2/', d = fs.readdirSync(D).find(x => x.startsWith('iconify-json-noto') && !x.endsWith('tgz')), I = JSON.parse(fs.readFileSync(`${D}${d}/package/icons.json`)).icons, PB = new URL('../public/images/', import.meta.url).pathname, muka = { panda: I['panda']?.body, fox: I['fox']?.body };
 const semua = {}, antre = [0, 1, 2].flatMap(u => ['juno', 'boy', 'kid3', 'kid4', 'kid5', 'kid6', 'panda', 'fox'].map(n => [n, u])).filter(([n, u]) => n !== 'juno' || u);
 await Promise.all([0, 1, 2, 3].map(async () => { for (let x; x = antre.shift();) { const [n, u] = x, o = await lukis(Object.entries(semuaGerak(n, u, muka[n])).map(([k, v]) => [k.slice(n.length), v, 300, 510]), 0, { q: .72 }), f = `${PB}anak-${n}-${u}.json`; for (const [k, v] of Object.entries(o)) semua[`${u}${n}${k}`] = v; fs.writeFileSync(f, JSON.stringify(o)); } }));
 console.log(fs.readdirSync(PB).filter(f => f.startsWith('anak')).map(f => fs.statSync(PB + f).size >> 10).join(' '), 'KB'); if (process.argv[2]) await lembar(Object.fromEntries(Object.entries(semua).filter(([k]) => /-sorak|-omong|\d[a-z0-9]+$/.test(k)).sort()), process.argv[2], 12, 160, '#cfe6dc');

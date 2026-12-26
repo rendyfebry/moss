@@ -1,7 +1,7 @@
-# Records every line in daftar.json with the open Kokoro voice model and checks it with Whisper.
-# usage: suara.py <part> <parts>   (env MOSS_DATA holds the models; clips land in $MOSS_DATA/klip)
+# Records every line in manifest.json with the open Kokoro voice model and checks it with Whisper.
+# usage: record-voices.py <part> <parts>   (env MOSS_DATA holds the models; clips land in $MOSS_DATA/klip)
 import sys,os,json,re,hashlib,difflib
-P,N=int(sys.argv[1]),int(sys.argv[2]); D=os.environ.get('MOSS_DATA','/home/user/moss-data'); HERE=os.path.dirname(os.path.abspath(__file__)); L=json.load(open(HERE+'/daftar.json')); os.chdir(D); sys.path.insert(0,D)
+P,N=int(sys.argv[1]),int(sys.argv[2]); D=os.environ.get('MOSS_DATA','/home/user/moss-data'); HERE=os.path.dirname(os.path.abspath(__file__)); L=json.load(open(HERE+'/manifest.json')); os.chdir(D); sys.path.insert(0,D)
 import numpy as np, soundfile as sf, onnxruntime as ort
 from kokoro_onnx import Kokoro
 import espeakng_loader

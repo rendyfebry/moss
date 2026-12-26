@@ -1,6 +1,6 @@
-# Second try for single clips that the recogniser misheard: more voices, keeps the first exact match. usage: ulang.py text ...
+# Second try for single clips that the recogniser misheard: more voices, keeps the first exact match. usage: redo-voice.py text ...
 import sys; T=sys.argv[1:]; sys.argv=[sys.argv[0],'0','100000']
-import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'suara.py')).read().split("out=open(")[0])
+import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'record-voices.py')).read().split("out=open(")[0])
 for t in T:
     for v in ['af_heart','af_nova','af_kore','af_aoede','af_sarah','af_alloy','am_michael','am_fenrir']:
         ok=None

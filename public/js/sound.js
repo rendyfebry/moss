@@ -1,16 +1,17 @@
 // Voices (recorded clips), small synthesised effects, and the "say it" echo.
+import { audioFile } from './audio-files.js';
 let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, ramai: false };
 export const setelSuara = o => Object.assign(S, o);
 const LAJU = location.search.includes('cepat') ? .03 : 1, jeda = ms => new Promise(r => setTimeout(r, ms * LAJU));
-export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('suara/daftar.json')).json(); } catch { await jeda(800); } }
+export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('audio/index.json')).json(); } catch { await jeda(800); } }
 export function buka() { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch {} }
-const muat = g => buf[g] ||= (async () => { for (let i = 0; i < 3; i++) try { const r = await fetch(`suara/${g}.mp3`); if (!r.ok) throw 0; return await ac.decodeAudioData(await r.arrayBuffer()); } catch { await jeda(700); } delete buf[g]; return null; })();
+const muat = g => buf[g] ||= (async () => { for (let i = 0; i < 3; i++) try { const r = await fetch(audioFile(g)); if (!r.ok) throw 0; return await ac.decodeAudioData(await r.arrayBuffer()); } catch { await jeda(700); } delete buf[g]; return null; })();
 export const siapkan = gs => { buka(); if (ac) return Promise.race([Promise.all(gs.map(muat)), jeda(9000)]); };
 export function diam() { giliran++; if (src) try { src.stop(); } catch {} src = null; }
 async function main(key) { if (window.uji) (window.uji.suara ||= []).push(key); diam(); const n = giliran, k = I?.[key]; if (!k || !ac) { await jeda(700); return true; }
   const b = await Promise.race([muat(k[0]), jeda(6000)]); if (n !== giliran) return false; if (!b || ac.state !== 'running') { await jeda(k[2] * 1000); return n === giliran; }
   const s = src = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0, k[1], k[2]); await jeda(k[2] * 1000 + 30); return n === giliran; }
-export const ucap = t => main('en:' + t), ucapId = k => main('en:?' + k), lama = t => I?.['en:' + t]?.[2] || 2;
+export const ucap = t => main('en:' + t), ucapId = k => main('en:?' + k), lama = t => I?.['en:' + t]?.[2] || 2, adaSuara = t => !!I?.['en:' + t];
 // The app only speaks when the sound is the question itself, or when a speaker is tapped. ujar/ujarId are the extras (praise, menus, names of things
 // that are touched): silent unless the parents choose "Talks along".
 export const ramai = () => S.ramai, ujar = t => S.ramai ? ucap(t) : jeda(160).then(() => true), ujarId = k => S.ramai ? ucapId(k) : Promise.resolve(true);

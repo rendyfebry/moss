@@ -1,8 +1,8 @@
 # Hello Moss
 
-A web game that teaches English to children aged 3 to 12 whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/anak.mjs) stars in lessons, talks, songs and the park.
+A web game that teaches English to children and teenagers aged 3 to 18 whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/player-figures.mjs) stars in lessons, talks, songs and the park.
 
-- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 20 kinds of activity, dealt afresh every round by `public/js/susunan.js` (tracing, spelling, zigzag cards to match by dragging, …)
+- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 20 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, zigzag cards to match by dragging, …)
 - 3 games (hide and seek, Pip's flight, animal shop), 6 short talks with the characters, 12 read-along stories
 - Quiet by default: it speaks the question, when a speaker is tapped, and the animals in the park; "Talks along" on the parents page brings back praise and names of things touched
 - Games are earned: each finished lesson gives 2 (parents choose 1, 2, 3 or no limit). Level and all settings are behind the parent gate
@@ -21,14 +21,23 @@ cd public && python3 -m http.server 8000
 
 ## Content
 
-Units, sentences, tips and stories: `public/js/kurikulum.js`. Games and talks (and the songs, which are switched off for now): `public/js/bahan.js`. After a change, run `node tools/daftar.mjs`, then:
+Units, sentences, tips and stories: `public/js/curriculum.js`. Games and talks (and the songs, which are switched off for now): `public/js/game-content.js`. After a change, run `node tools/manifest.mjs`, then:
 
-- `node tools/seni.mjs` draws all pictures (`tools/tokoh.mjs` holds the characters) and `node tools/ikon.mjs` the app icon and the link preview
-- `python tools/suara.py 0 1` records missing voice lines, `python tools/kemas.py` packs them
-- `python tools/lagu.py [song id]` renders the songs (music and chanting are made from scratch)
+- `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters) and `node tools/icons.mjs` the app icon and the link preview
+- `python tools/record-voices.py 0 1` records missing voice lines, `python tools/pack-audio.py` packs them
+- `python tools/render-songs.py [song id]` renders the songs (music and chanting are made from scratch)
 
 The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Kokoro and Whisper models and the npm package `@iconify-json/noto`.
 
 ## Credits
 
 Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: Kokoro (Apache 2.0).
+
+## Levels
+
+Ages 3-4, 4-6, 7-12, 13-15 (SMP) and 16-18 (SMA). `s` in `JENJANG` (`public/js/curriculum.js`) sets the look: 0 small children, 1 school children, 2 teenagers.
+Teenagers get their own app inside the app: `public/js/teen.js` (home, lessons, quick games, texts, world map), `public/js/teen-content.js` (16 units, 24 cities, 6 talks) and `public/teen.css`. The map dots come from `tools/world-map.mjs` (Natural Earth, public domain).
+
+## Players and the paid plan idea
+
+At most three players per device; the x on the player list removes one after a confirmation. `public/js/plan.js` holds an early concept of Free and Plus with daily limits. It is off for everyone. Open the site with `?plan=1` to try it on one device and `?plan=0` to leave it. No payment is connected.

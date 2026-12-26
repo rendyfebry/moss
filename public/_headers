@@ -3,9 +3,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: microphone=(self), camera=(), geolocation=()
-/suara/*
+/audio/*
   Cache-Control: public, max-age=86400
-/gambar/*
+/images/*
   Cache-Control: public, max-age=86400
 /font/*
   Cache-Control: public, max-age=31536000, immutable
