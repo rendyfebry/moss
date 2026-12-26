@@ -1,5 +1,5 @@
 // Keeps the app usable without a connection. Raise V when sounds or pictures change.
-const V = 'halo-kancil-1', DASAR = ['./', 'style.css', 'js/main.js', 'js/kurikulum.js', 'js/gambar.js', 'js/suara.js', 'js/latihan.js', 'suara/daftar.json', 'gambar/0.json', 'gambar/1.json', 'gambar/2.json', 'gambar/3.json', 'font/andika-latin-400-normal.woff2', 'font/andika-latin-700-normal.woff2', 'font/bagel-fat-one-latin-400-normal.woff2'];
+const V = 'hello-moss-1', DASAR = ['./', 'style.css', 'js/main.js', 'js/kurikulum.js', 'js/gambar.js', 'js/suara.js', 'js/latihan.js', 'suara/daftar.json', 'gambar/0.json', 'gambar/1.json', 'gambar/2.json', 'gambar/3.json', 'gambar/tekstur.webp', 'font/outfit.woff2', 'font/andika.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(DASAR)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin) return; const tetap = /\/(suara\/.+\.mp3|gambar\/|font\/)/.test(u.pathname);

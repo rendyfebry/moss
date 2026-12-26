@@ -1,5 +1,5 @@
-// Voices (recorded clips), small synthesised effects, and the "Kancil repeats you" echo.
-let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true };
+// Voices (recorded clips), small synthesised effects, and the "say it" echo.
+let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, bhs: 'en' };
 export const setelSuara = o => Object.assign(S, o);
 const LAJU = location.search.includes('cepat') ? .03 : 1, jeda = ms => new Promise(r => setTimeout(r, ms * LAJU));
 export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('suara/daftar.json')).json(); } catch { await jeda(800); } }
@@ -10,7 +10,7 @@ export function diam() { giliran++; if (src) try { src.stop(); } catch {} src = 
 async function main(key) { diam(); const n = giliran, k = I?.[key]; if (!k || !ac) { await jeda(700); return true; }
   const b = await Promise.race([muat(k[0]), jeda(6000)]); if (n !== giliran) return false; if (!b || ac.state !== 'running') { await jeda(k[2] * 1000); return n === giliran; }
   const s = src = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0, k[1], k[2]); await jeda(k[2] * 1000 + 30); return n === giliran; }
-export const ucap = t => main('en:' + t), ucapId = k => main('id:' + k), lama = t => I?.['en:' + t]?.[2] || 2;
+export const ucap = t => main('en:' + t), ucapId = k => main(`${S.bhs}:?${k}`), lama = t => I?.['en:' + t]?.[2] || 2;
 function nada(f, t, d, v = .16, type = 'sine', f2) { const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, a); if (f2) o.frequency.exponentialRampToValueAtTime(f2, a + d); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .012); g.gain.exponentialRampToValueAtTime(.0008, a + d); o.connect(g).connect(ac.destination); o.start(a); o.stop(a + d + .02); }
 const E = { benar: n => [523, 659, 784].forEach((f, i) => nada(f * 2 ** (Math.min(n || 0, 7) / 12), i * .075, .34, .13, 'triangle')), salah: () => nada(300, 0, .22, .1, 'sine', 210), pop: () => nada(420, 0, .09, .2, 'triangle', 1100), tik: () => nada(660, 0, .06, .08, 'triangle'), lompat: () => nada(260, 0, .2, .13, 'sine', 620), kunyah: () => [0, .13, .26].forEach(t => nada(170, t, .09, .2, 'square', 90)), retak: () => [0, .05, .09].forEach((t, i) => nada(1500 + i * 400, t, .04, .1, 'square', 500)), menang: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => nada(f, i * .11, .42, .13, 'triangle')), bintang: () => nada(1319, 0, .25, .09, 'triangle', 1760) };
 export const efek = (n, a) => { if (ac?.state === 'running' && S.efek) E[n](a); };
