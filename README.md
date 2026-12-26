@@ -41,3 +41,8 @@ Teenagers get their own app inside the app: `public/js/teen.js` (home, lessons, 
 ## Players and the paid plan idea
 
 At most three players per device; the x on the player list removes one after a confirmation. `public/js/plan.js` holds an early concept of Free and Plus with daily limits. It is off for everyone. Open the site with `?plan=1` to try it on one device and `?plan=0` to leave it. No payment is connected.
+
+## Phonics
+
+`public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds come from `tools/record-sounds.py`, which cuts them out of spoken words.
+

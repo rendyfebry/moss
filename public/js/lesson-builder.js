@@ -3,7 +3,7 @@
 //   4-6  : letters and sounds; written words may be on the screen, but they are always spoken and never needed to answer
 //   7-12 : reading, spelling and sentences
 // Rules: no question twice in a round, no activity or word twice in a row when it can be avoided, and what came up lately comes up last.
-import * as K from './curriculum.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
+import * as K from './curriculum.js'; import { ronde } from './phonics.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
 let X; export const pasang = x => X = x;
 const IDS = K.JENJANG.map(j => j.id), tk = j => IDS.indexOf(j); export const layak = u => tk(u.j) <= tk(X.P().j);
 // with English-only help these topics have no pictures that settle the meaning, so fill-in questions replace the matching ones
@@ -49,7 +49,7 @@ export function soal(u, r) { return terbaik(12, () => { const l = rakit(u, r), z
 const dekat = l => { const f = l.flatMap(q => q.t === 'besar' ? q.qs : [q]); let n = 0; for (let i = 1; i < f.length; i++) n += mirip(f[i - 1], f[i]) * 3 + (i > 1 && mirip(f[i - 2], f[i]) > 1) + (f[i].t === f[i - 1].t && !['kenal', 'jejak'].includes(f[i].t)) * 3; return n; };
 function rakit(u, r) { const st = mulaiSt(), j = X.P().j;
   if (!u) return ulangi(st); const W = K.kata(u);
-  if (u.huruf) return huruf(u, r, st, W); if (j !== 'pohon' || u.j !== 'pohon') return kata(u, r, st, W); return kalimat(u, r, st, W); }
+  if (u.fonik) return ronde(u, r); if (u.huruf) return huruf(u, r, st, W); if (j !== 'pohon' || u.j !== 'pohon') return kata(u, r, st, W); return kalimat(u, r, st, W); }
 
 function ulangi(st) { const ws = X.jatuh().slice(0, 8), W = ws.map(x => x[0]), dari = w => { const x = K.kata(ws.find(y => y[0] === w)[1]); return x.length > 4 ? x : X.semua(); }, q = acak(W).map(w => satuan(w, dari(w), 1, st)), tiga = beda(acak(W), 3); if (tiga.length === 3) q.push({ t: 'cocok', m: X.P().j === 'pohon' ? ambil(['bunyi', 'nama']) : 'bunyi', ws: tiga }); q.push(...kelompok(W, 1, st).ambil(1)); return [...tata(q), { t: 'besar', qs: tata(acak(W).slice(0, 4).map(w => satuan(w, dari(w), 1, { ...st, balon: 1 }, ['eja', 'balon']))) }]; }
 

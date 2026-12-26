@@ -47,3 +47,4 @@ body:has(>#app[class*="l-r-"]){background:#10121d}[class*="l-r-"] small{font-siz
 @media (min-width:900px) and (min-height:561px) and (orientation:landscape){.l-r-beranda,.l-r-menu,.l-r-baca,.l-r-dunia{padding-left:124px}[class*="l-r-"] nav{background:#151827}}
 @media (orientation:landscape) and (max-height:560px){.r-hero{min-height:150px;padding:16px 24px}.r-hero .r-org{height:220px}.r-hero h1{margin-bottom:10px}.r-pil{grid-template-columns:1fr 1fr}.r-pg{padding-block:6px 10px;gap:9px}.r-kk{min-height:64px;padding-block:8px}.r-atas{padding-block:8px 2px}.r-hsl{gap:6px}.r-hsl .r-org{display:none}.r-g .r-soal{min-height:2.600em}.r-dft{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.r-pt .brk::before{animation:none}}
+@media (max-height:640px) and (orientation:portrait){.org{gap:14px 22px}.org span{width:min(32vw,118px);height:min(32vw,118px)}.o1,.org>button{width:min(32vw,170px)}.l-siapa{gap:18px;padding:14px}}
