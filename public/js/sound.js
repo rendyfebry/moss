@@ -1,9 +1,10 @@
+import { berkas } from './version.js';
 // Voices (recorded clips), small synthesised effects, and the "say it" echo.
 import { audioFile } from './audio-files.js';
 let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, ramai: false };
 export const setelSuara = o => Object.assign(S, o);
 const LAJU = location.search.includes('cepat') ? .03 : 1, jeda = ms => new Promise(r => setTimeout(r, ms * LAJU));
-export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('audio/index.json')).json(); } catch { await jeda(800); } }
+export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch(berkas('audio/index.json'))).json(); } catch { await jeda(800); } }
 export function buka() { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch {} }
 const muat = g => buf[g] ||= (async () => { for (let i = 0; i < 3; i++) try { const r = await fetch(audioFile(g)); if (!r.ok) throw 0; return await ac.decodeAudioData(await r.arrayBuffer()); } catch { await jeda(700); } delete buf[g]; return null; })();
 export const siapkan = gs => { buka(); if (ac) return Promise.race([Promise.all(gs.map(muat)), jeda(9000)]); };

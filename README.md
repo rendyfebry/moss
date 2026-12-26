@@ -25,6 +25,7 @@ Units, sentences, tips and stories: `public/js/curriculum.js`. Games and talks (
 
 - `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters) and `node tools/icons.mjs` the app icon and the link preview
 - `python tools/record-voices.py 0 1` records missing voice lines, `python tools/pack-audio.py` packs them
+- `node tools/stamp.mjs` always last: it stamps the addresses of sounds and pictures, so nobody hears an old recording from a cache
 - `python tools/render-songs.py [song id]` renders the songs (music and chanting are made from scratch)
 
 The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Kokoro and Whisper models and the npm package `@iconify-json/noto`.
