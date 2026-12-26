@@ -1,0 +1,6 @@
+{
+  "name": "halo-kancil",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "kancil.kelanaplay.com", "custom_domain": true }]
+}
