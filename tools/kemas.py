@@ -3,7 +3,7 @@ import json,os,hashlib,subprocess
 D=os.environ.get("MOSS_DATA","/home/user/moss-data"); H=os.path.dirname(os.path.abspath(__file__)); PB=H+"/../public/"; L=json.load(open(H+"/daftar.json"))
 import numpy as np, soundfile as sf
 idx={}; tot=0
-for gr,ls in [*[(k,[('en',t,t) for t in v]) for k,v in L['en'].items()],*[('petunjuk-'+b,[(b,t[i],'?'+k) for k,t in L['petunjuk'].items()]) for i,b in enumerate(('en','id'))]]:
+for gr,ls in [*[(k,[('en',t,t) for t in v]) for k,v in L['en'].items()],('petunjuk',[('en',t,'?'+k) for k,t in L['petunjuk'].items()])]:
     b=[np.zeros(1200)]; p=1200
     for bhs,t,k in ls:
         a,_=sf.read(f"{D}/klip/{hashlib.md5((bhs+t).encode()).hexdigest()[:12]}.wav"); idx[f'{bhs}:{k}']=[gr,round(p/24000-.02,3),round(len(a)/24000+.07,3)]; b+=[a,np.zeros(4320)]; p+=len(a)+4320

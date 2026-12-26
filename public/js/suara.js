@@ -1,5 +1,5 @@
 // Voices (recorded clips), small synthesised effects, and the "say it" echo.
-let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, bhs: 'en', ramai: false };
+let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, ramai: false };
 export const setelSuara = o => Object.assign(S, o);
 const LAJU = location.search.includes('cepat') ? .03 : 1, jeda = ms => new Promise(r => setTimeout(r, ms * LAJU));
 export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('suara/daftar.json')).json(); } catch { await jeda(800); } }
@@ -10,7 +10,7 @@ export function diam() { giliran++; if (src) try { src.stop(); } catch {} src = 
 async function main(key) { if (window.uji) (window.uji.suara ||= []).push(key); diam(); const n = giliran, k = I?.[key]; if (!k || !ac) { await jeda(700); return true; }
   const b = await Promise.race([muat(k[0]), jeda(6000)]); if (n !== giliran) return false; if (!b || ac.state !== 'running') { await jeda(k[2] * 1000); return n === giliran; }
   const s = src = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0, k[1], k[2]); await jeda(k[2] * 1000 + 30); return n === giliran; }
-export const ucap = t => main('en:' + t), ucapId = k => main(`${S.bhs}:?${k}`), lama = t => I?.['en:' + t]?.[2] || 2;
+export const ucap = t => main('en:' + t), ucapId = k => main('en:?' + k), lama = t => I?.['en:' + t]?.[2] || 2;
 // The app only speaks when the sound is the question itself, or when a speaker is tapped. ujar/ujarId are the extras (praise, menus, names of things
 // that are touched): silent unless the parents choose "Talks along".
 export const ramai = () => S.ramai, ujar = t => S.ramai ? ucap(t) : jeda(160).then(() => true), ujarId = k => S.ramai ? ucapId(k) : Promise.resolve(true);
