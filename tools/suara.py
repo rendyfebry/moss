@@ -14,18 +14,18 @@ SAMA={'y':['why'],'u':['you'],'o':['oh'],'write':['right'],'y y is for yo yo':['
 def rapi(a,sr=24000):
     e=np.abs(a); i=np.where(e>.0035)[0]; a=np.concatenate([np.zeros(1600),a,np.zeros(1600)]); a=a[i[0]:i[-1]+3400].copy()  # generous: soft s, f, h must survive; a[:200]*=np.linspace(0,1,200); a[-900:]*=np.linspace(1,0,900)
     r=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); return np.clip(a*min(.13/r,.97/np.abs(a).max()),-1,1)
-jobs=[('en',t) for l in L['en'].values() for t in l]+[('en',a) for a in L['petunjuk'].values()]
+jobs=[(L['laju'][g],t) for g,l in L['en'].items() for t in l]+[(.66,a) for a in L['petunjuk'].values()]  # (speed, text)
 R={'en':mk('en')}; out=open(f'klip/log{P}.jsonl','a'); done={json.loads(l)['f'] for n in range(4) if os.path.exists(f'klip/log{n}.jsonl') for l in open(f'klip/log{n}.jsonl')}
-LAKON={'moss':[('am_puck',.85),('am_puck',.95),('am_fenrir',.9),('am_michael',.85)],'pip':[('af_nova',.8),('af_nova',.88),('af_bella',.8),('af_sarah',.8)],'anak':[('af_sarah',.85),('af_bella',.85),('af_kore',.85),('af_heart',.85)]}  # who speaks in the talks
-for bhs,t in jobs[P::N]:
-    f=hashlib.md5((bhs+t).encode()).hexdigest()[:12]
+LAKON={'moss':[('am_puck',.85),('am_puck',.95),('am_fenrir',.9),('am_michael',.85)],'pip':[('af_nova',.8),('af_nova',.88),('af_bella',.8),('af_sarah',.8)],'narasi':[('am_michael',.85),('af_bella',.85),('am_fenrir',.85)],'remaja':[('af_bella',.85),('af_kore',.85),('af_sarah',.85)],'anak':[('af_sarah',.85),('af_bella',.85),('af_kore',.85),('af_heart',.85)]}  # who speaks in the talks
+for laju,t in jobs[P::N]:
+    f=hashlib.md5((f'{laju}'+t).encode()).hexdigest()[:12]
     if f in done and os.path.exists(f'klip/{f}.wav'): continue
     best=None; pendek=len(t.split())<3
     for v,sp in LAKON.get(L['lakon'].get(t),[('af_heart',.85),('af_heart',.95),('af_heart',.75),('af_bella',.85),('af_sarah',.85),('af_bella',.75)]):
-        a,sr=k.create((t if t[-1] in '.!?' else t+'.'),voice=v,speed=sp,lang='en-us')
+        sp=round(sp*laju/.85,3); a,sr=k.create((t if t[-1] in '.!?' else t+'.'),voice=v,speed=sp,lang='en-us')
         if L['lakon'].get(t)=='pip': a=np.interp(np.arange(0,len(a),1.14),np.arange(len(a)),a)  # Pip is small: a higher voice
-        a=rapi(a); h=dengar(R[bhs],a,sr); q=difflib.SequenceMatcher(None,norm(t).replace(' ',''),norm(h).replace(' ','')).ratio()
+        a=rapi(a); h=dengar(R['en'],a,sr); q=difflib.SequenceMatcher(None,norm(t).replace(' ',''),norm(h).replace(' ','')).ratio()
         if norm(h) in SAMA.get(norm(t),[]): q=1.0
         if best is None or q>best[0]+.02: best=(q,a,h,v,sp)
         if q>.97: break
-    sf.write(f'klip/{f}.wav',best[1],24000); out.write(json.dumps(dict(f=f,b=bhs,t=t,q=round(best[0],2),h=best[2],v=best[3],sp=best[4],d=round(len(best[1])/24000,2)),ensure_ascii=False)+'\n'); out.flush()
+    sf.write(f'klip/{f}.wav',best[1],24000); out.write(json.dumps(dict(f=f,b=laju,t=t,q=round(best[0],2),h=best[2],v=best[3],sp=best[4],d=round(len(best[1])/24000,2)),ensure_ascii=False)+'\n'); out.flush()

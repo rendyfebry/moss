@@ -3,7 +3,7 @@
 A web game that teaches English to children aged 3 to 12 whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/anak.mjs) stars in lessons, talks, songs and the park.
 
 - 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 20 kinds of activity, dealt afresh every round by `public/js/susunan.js` (tracing, spelling, zigzag cards to match by dragging, …)
-- 3 games (hide and seek, Pip's flight, animal shop), 6 songs, 6 short talks with the characters, 12 read-along stories
+- 3 games (hide and seek, Pip's flight, animal shop), 6 short talks with the characters, 12 read-along stories
 - Quiet by default: it speaks the question, when a speaker is tapped, and the animals in the park; "Talks along" on the parents page brings back praise and names of things touched
 - Games are earned: each finished lesson gives 2 (parents choose 1, 2, 3 or no limit). Level and all settings are behind the parent gate
 - Layouts for phones and for tablets in both directions; can be added to the iPad home screen
@@ -21,7 +21,7 @@ cd public && python3 -m http.server 8000
 
 ## Content
 
-Units, sentences, tips and stories: `public/js/kurikulum.js`. Games, songs and talks: `public/js/bahan.js`. After a change, run `node tools/daftar.mjs`, then:
+Units, sentences, tips and stories: `public/js/kurikulum.js`. Games and talks (and the songs, which are switched off for now): `public/js/bahan.js`. After a change, run `node tools/daftar.mjs`, then:
 
 - `node tools/seni.mjs` draws all pictures (`tools/tokoh.mjs` holds the characters) and `node tools/ikon.mjs` the app icon and the link preview
 - `python tools/suara.py 0 1` records missing voice lines, `python tools/kemas.py` packs them
