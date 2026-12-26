@@ -4,6 +4,7 @@ A web game that teaches English to children aged 3 to 12 whose first language is
 
 - 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 20 kinds of activity, dealt afresh every round by `public/js/susunan.js` (tracing, spelling, zigzag cards to match by dragging, …)
 - 3 games (hide and seek, Pip's flight, animal shop), 6 songs, 6 short talks with the characters, 12 read-along stories
+- Quiet by default: it speaks the question and when a speaker is tapped; "Talks along" on the parents page brings back praise and names of things touched
 - Games are earned: each finished lesson gives 2 (parents choose 1, 2, 3 or no limit). Level and all settings are behind the parent gate
 - Layouts for phones and for tablets in both directions; can be added to the iPad home screen
 - Parents can share a picture of the progress or the park. The nickname is left off unless they turn it on

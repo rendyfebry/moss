@@ -137,3 +137,13 @@ output{display:block;font-size:38px;font-weight:700;letter-spacing:.1em}.pad{dis
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.tst.on{animation-duration:2.200s!important}}
 
 .l-judul .pnh{position:absolute!important;right:18px;top:calc(18px + var(--st));z-index:5}
+/* desktop and wide screens: the lesson area grows with the height, because the pictures do too */
+@media (min-width:900px) and (min-height:561px) and (orientation:landscape){#pg{width:min(100%,max(1040px,172dvh))}.pil:not(.teks){flex-wrap:nowrap}.kenal{grid-template-rows:1fr auto auto auto 1fr;row-gap:10px}.kenal .besar{grid-row:1/6;width:min(40vw,60dvh,640px)}.kenal .kt{grid-row:2}.kenal .art{grid-row:3}.kenal .brs{grid-row:4;margin-top:14px;justify-content:flex-start}}
+@media (orientation:landscape) and (max-height:560px){.kenal{grid-template-rows:1fr auto auto auto 1fr}.kenal .besar{grid-row:1/6}.kenal .kt{grid-row:2}.kenal .art{grid-row:3}.kenal .brs{grid-row:4;margin-top:8px}}
+/* content that is too tall never loses its top; js/muat.js then shrinks it to fit */
+#pg,.arena,.l-hadiah>.kertas,.l-istirahat>.kertas{justify-content:safe center;align-content:safe center}.oba{justify-content:safe flex-end}.pt:has(.oba){align-items:safe center}.pgg{grid-template-rows:100%}
+@media (max-width:379px){header{gap:7px;padding-inline:12px}header .pnh{display:none}.hj{font-size:22px}}
+@media (min-width:700px) and (min-height:561px) and (orientation:landscape){.pjw.n6{gap:14px}.pjw.n6 .kjw{padding:12px 8px;border-radius:28px}.pjw.n6 .kjw span{width:min(9vw,13dvh)}.pjw.n6 .kjw b{font-size:21px}.pjw.n6 .kjw small{font-size:16px}}
+@media (orientation:landscape) and (max-height:560px){.strip{padding:12px 14px 4px 32px}.aku{width:40px;height:40px}.pjw.n6 .kjw span{width:min(7vw,14dvh)}}
+.bwhh,.hlg{flex:none}
+@media (orientation:landscape) and (max-height:640px){.piring:has(button:nth-child(7)) button{width:min(12vw,24dvh);height:min(12vw,24dvh)}}

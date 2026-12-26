@@ -1,5 +1,5 @@
 // Voices (recorded clips), small synthesised effects, and the "say it" echo.
-let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, bhs: 'en' };
+let ac, I = null, src = null, giliran = 0; const buf = {}, S = { efek: true, bhs: 'en', ramai: false };
 export const setelSuara = o => Object.assign(S, o);
 const LAJU = location.search.includes('cepat') ? .03 : 1, jeda = ms => new Promise(r => setTimeout(r, ms * LAJU));
 export async function daftarSuara() { for (let i = 0; i < 4 && !I; i++) try { I = await (await fetch('suara/daftar.json')).json(); } catch { await jeda(800); } }
@@ -7,10 +7,13 @@ export function buka() { try { ac ||= new (window.AudioContext || window.webkitA
 const muat = g => buf[g] ||= (async () => { for (let i = 0; i < 3; i++) try { const r = await fetch(`suara/${g}.mp3`); if (!r.ok) throw 0; return await ac.decodeAudioData(await r.arrayBuffer()); } catch { await jeda(700); } delete buf[g]; return null; })();
 export const siapkan = gs => { buka(); if (ac) return Promise.race([Promise.all(gs.map(muat)), jeda(9000)]); };
 export function diam() { giliran++; if (src) try { src.stop(); } catch {} src = null; }
-async function main(key) { diam(); const n = giliran, k = I?.[key]; if (!k || !ac) { await jeda(700); return true; }
+async function main(key) { if (window.uji) (window.uji.suara ||= []).push(key); diam(); const n = giliran, k = I?.[key]; if (!k || !ac) { await jeda(700); return true; }
   const b = await Promise.race([muat(k[0]), jeda(6000)]); if (n !== giliran) return false; if (!b || ac.state !== 'running') { await jeda(k[2] * 1000); return n === giliran; }
   const s = src = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0, k[1], k[2]); await jeda(k[2] * 1000 + 30); return n === giliran; }
 export const ucap = t => main('en:' + t), ucapId = k => main(`${S.bhs}:?${k}`), lama = t => I?.['en:' + t]?.[2] || 2;
+// The app only speaks when the sound is the question itself, or when a speaker is tapped. ujar/ujarId are the extras (praise, menus, names of things
+// that are touched): silent unless the parents choose "Talks along".
+export const ramai = () => S.ramai, ujar = t => S.ramai ? ucap(t) : jeda(160).then(() => true), ujarId = k => S.ramai ? ucapId(k) : Promise.resolve(true);
 function nada(f, t, d, v = .16, type = 'sine', f2) { const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, a); if (f2) o.frequency.exponentialRampToValueAtTime(f2, a + d); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .012); g.gain.exponentialRampToValueAtTime(.0008, a + d); o.connect(g).connect(ac.destination); o.start(a); o.stop(a + d + .02); }
 const E = { benar: n => [523, 659, 784].forEach((f, i) => nada(f * 2 ** (Math.min(n || 0, 7) / 12), i * .075, .34, .13, 'triangle')), salah: () => nada(300, 0, .22, .1, 'sine', 210), pop: () => nada(420, 0, .09, .2, 'triangle', 1100), tik: () => nada(660, 0, .06, .08, 'triangle'), lompat: () => nada(260, 0, .2, .13, 'sine', 620), kunyah: () => [0, .13, .26].forEach(t => nada(170, t, .09, .2, 'square', 90)), retak: () => [0, .05, .09].forEach((t, i) => nada(1500 + i * 400, t, .04, .1, 'square', 500)), menang: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => nada(f, i * .11, .42, .13, 'triangle')), bintang: () => nada(1319, 0, .25, .09, 'triangle', 1760), bel: () => [1568, 2093].forEach((f, i) => nada(f, i * .09, .5, .12)), drum: () => nada(150, 0, .22, .5, 'sine', 46), tepuk: () => [0, .014, .03].forEach(t => desis(t, .09, .3, 1500)), kecrek: () => [0, .09].forEach(t => desis(t, .07, .16, 6000)), uang: () => [988, 1319].forEach((f, i) => nada(f, i * .07, .3, .1, 'square')) };
 function desis(t, d, v, hp) { const n = d * ac.sampleRate | 0, b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + t); }
