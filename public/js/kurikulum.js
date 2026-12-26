@@ -311,18 +311,19 @@ dragon|naga|🐉|I am a dragon. I like hot noodles.
 sloth|kukang|🦥|I am a sloth. Wait for me!
 seal|anjing laut|🦭|I am a seal. Clap your hands!
 bee|lebah|🐝|I am a bee. I make honey.`);
-export const HIAS = k(`palm tree|pohon palem|🌴|5
-flower|bunga|🌺|5
-mushroom|jamur|🍄|8
-tent|tenda|⛺|15
-boat|perahu|⛵|15
-fountain|air mancur|⛲|20
-train|kereta|🚂|25
-rainbow|pelangi|🌈|30
-house|rumah|🏡|35
-carousel|komidi putar|🎠|45
-ferris wheel|bianglala|🎡|60
-castle|istana|🏰|80`);
+export const HIAS = k(`palm tree|pohon palem|🌴|5|I am a palm tree. I love the sun!
+flower|bunga|🌺|5|I am a flower. I smell so nice!
+mushroom|jamur|🍄|8|I am a mushroom. I like the rain!
+tent|tenda|⛺|15|I am a tent. Come in and sleep!
+boat|perahu|⛵|15|I am a boat. Let’s sail!
+fountain|air mancur|⛲|20|I am a fountain. Splash, splash!
+train|kereta|🚂|25|I am a train. Choo, choo!
+rainbow|pelangi|🌈|30|I am a rainbow. Look at my colors!
+house|rumah|🏡|35|I am a house. Welcome home!
+carousel|komidi putar|🎠|45|I am a carousel. Round and round we go!
+ferris wheel|bianglala|🎡|60|I am a Ferris wheel. I go up very high!
+castle|istana|🏰|80|I am a castle. A king lives here!`);
+export const TAMANKU = 'Hello! Welcome to my park.';
 // stories: page = [scene, english, indonesian, things [picture, x%, y%, width%]]
 export const CERITA = [
   { id: 'telur', j: 'benih', n: 'Where Is My Egg?', w: '#f0b429', h: [
