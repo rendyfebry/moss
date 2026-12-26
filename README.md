@@ -1,6 +1,6 @@
 # Hello Moss
 
-A web game that teaches English to children and teenagers aged 3 to 18 whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/player-figures.mjs) stars in lessons, talks, songs and the park.
+A web game that teaches English to children and teenagers aged 3 and up whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/player-figures.mjs) stars in lessons, talks, songs and the park.
 
 - 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 20 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, zigzag cards to match by dragging, …)
 - 3 games (hide and seek, Pip's flight, animal shop), 6 short talks with the characters, 12 read-along stories
@@ -36,8 +36,8 @@ Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pi
 
 ## Levels
 
-Ages 3-4, 4-6, 7-12, 13-15 (SMP) and 16-18 (SMA). `s` in `JENJANG` (`public/js/curriculum.js`) sets the look: 0 small children, 1 school children, 2 teenagers.
-Teenagers get their own app inside the app: `public/js/teen.js` (home, lessons, quick games, texts, world map), `public/js/teen-content.js` (16 units, 24 cities, 6 talks) and `public/teen.css`. The map dots come from `tools/world-map.mjs` (Natural Earth, public domain).
+Ages 3-4, 4-6, 7-12 and 13+. `s` in `JENJANG` (`public/js/curriculum.js`) sets the look: 0 small children, 1 school children, 2 teenagers.
+Teenagers get their own app inside the app: `public/js/teen.js` (home, lessons, quick games, texts, world map), `public/js/teen-content.js` (16 units, the second half harder and open from the start, 24 cities, 6 talks) and `public/teen.css`. The map dots come from `tools/world-map.mjs` (Natural Earth, public domain).
 
 ## Players and the paid plan idea
 
