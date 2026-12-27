@@ -1,6 +1,11 @@
 {
   "name": "hello-moss",
+  "main": "server/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "not_found_handling": "404-page" },
-  "routes": [{ "pattern": "moss.kelanaplay.com", "custom_domain": true }]
+  "assets": { "directory": "./public", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "routes": [{ "pattern": "moss.kelanaplay.com", "custom_domain": true }],
+  // one small storage per family, see server/index.js
+  "durable_objects": { "bindings": [{ "name": "FAMILY", "class_name": "Family" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 90, "period": 60 } }]
 }

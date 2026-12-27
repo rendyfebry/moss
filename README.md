@@ -10,7 +10,7 @@ A web game that teaches English to children and teenagers aged 3 and up whose fi
 - Layouts for phones and for tablets in both directions; can be added to the iPad home screen
 - Stickers: stars buy stickers for three places (park, beach, space; `TEMPATKU` in `curriculum.js`). The next place opens after 8 stickers in the one before. A new round earns up to 15 stars, a repeated one up to 7, a game 3 to 5
 - Parents can share a picture of the progress or the park. The nickname is left off unless they turn it on
-- Progress is kept only on the device. No account, ads, purchases or tracking. Voice recordings stay in memory: "Say it" is played back once, a talk is played back at its end, then both are gone.
+- Progress is kept on the device, and with a family code also shared between devices (see below). No account, ads, purchases or tracking. Voice recordings stay in memory: "Say it" is played back once, a talk is played back at its end, then both are gone.
 - Plain HTML, CSS and JavaScript in `public/`. No build step. Works offline once saved from the parents' page.
 
 ## Run and deploy
@@ -19,7 +19,16 @@ A web game that teaches English to children and teenagers aged 3 and up whose fi
 cd public && python3 -m http.server 8000
 ```
 
-`wrangler.jsonc` serves `public/` as Cloudflare Workers static assets. Change `V` in `public/sw.js` with every release so that installed copies update.
+`wrangler.jsonc` serves `public/` as Cloudflare Workers static assets and runs `server/index.js` for `/api/*`. The storage (a Durable Object per family) is made by the deployment itself. To try the sharing locally: `npx wrangler dev`. Change `V` in `public/sw.js` with every release so that installed copies update.
+
+## Several devices
+
+A family code (12 letters and digits, or its QR picture) connects devices without an account: `public/js/family.js`.
+
+- From the code the device works out an address and a key (PBKDF2). The progress is encrypted there (AES-GCM); the server gets only the address and the locked copy, never the code. Anyone who has the code can read and change the progress
+- The device always works on its own copy. After a lesson and on quiet screens it reads the shared copy, merges (`public/js/merge.js`) and writes back, only on top of the version it has seen
+- Merging looks at what both sides knew last: stars and counts add up what each side did since, lists are joined, lessons keep the best round, a removed player is removed everywhere. `node tools/test-merge.mjs` plays thousands of random cases; run it after a change
+- A copy that nobody uses for 400 days is deleted; parents can delete it at once
 
 ## Content
 
