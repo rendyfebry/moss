@@ -11,7 +11,8 @@ WHO={'teacher':('a33f7a4c-100f-41cf-a1fd-5822e8fc253f',1),'moss':('2d5b8c3a-116c
 PACE={.66:(.6,.2,.09,.85),.76:(.62,.15,.075,.75),.85:(.7,0,.068,.7),.92:(.78,0,.06,.65)}
 # letter names the model reads as a sound or a word: said in exact sounds
 NAME={'A':'eɪ','C':'s|i','E':'i','G':'dʒ|i','I':'aɪ','O':'oʊ','U':'j|u','Y':'w|aɪ'}
-exact=lambda t: re.sub(r'^([A-Z])\.',lambda m:f"<<ˈ|{NAME[m[1]]}>>." if m[1] in NAME else m[0],t)
+SAY={'ant':'æ|n|t','lion':'l|aɪ|ə|n','whale':'w|eɪ|l','Roar':'ɹ|ɔ|ɹ','Moss':'m|ɔ|s','rice':'ɹ|aɪ|s'}  # words that were misheard
+exact=lambda t: re.sub(r"[A-Za-z]+",lambda m:f'<<ˈ|{SAY[m[0]]}>>' if m[0] in SAY else m[0],re.sub(r'^([A-Z])\.',lambda m:f"<<ˈ|{NAME[m[1]]}>>." if m[1] in NAME else m[0],t))
 def lines():
     seen=set()
     for g,l in [*L['en'].items(),('petunjuk',list(L['petunjuk'].values()))]:
