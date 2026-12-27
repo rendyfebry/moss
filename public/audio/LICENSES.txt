@@ -1,5 +1,5 @@
-Letter sounds a-z: Open Letter Sounds by Purple Computer (CC0 1.0), https://github.com/purplecomputerorg/openlettersounds
-Letter sounds sh, ch, th: Ramble Hollow Phonics Sounds, https://github.com/mdostal/ramble-hollow-phonics-sounds, under this licence:
+Letter sounds a-z, ee, sh, ch: Feed the Monster by Curious Learning, https://github.com/curiouslearning/FeedTheMonsterJS, licensed under Creative Commons Attribution (CC BY; its readme names no version), https://creativecommons.org/licenses/by/4.0/. Changes: silence at the ends removed, loudness evened out, converted.
+Letter sounds oo, ai, th: Ramble Hollow Phonics Sounds, https://github.com/mdostal/ramble-hollow-phonics-sounds, under this licence:
 
 MIT License
 

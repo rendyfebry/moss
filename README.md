@@ -43,7 +43,7 @@ The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Whisp
 
 ## Credits
 
-Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: made with Cartesia. Letter sounds: Open Letter Sounds (CC0) and Ramble Hollow (MIT), see `tools/letter-sounds`.
+Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: made with Cartesia. Letter sounds: [Feed the Monster](https://github.com/curiouslearning/FeedTheMonsterJS) by Curious Learning (CC BY; trimmed and levelled) and Ramble Hollow (MIT), see `tools/letter-sounds`.
 
 ## Levels
 
