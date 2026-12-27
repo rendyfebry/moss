@@ -55,13 +55,22 @@ def check(P,N):
         e=np.abs(a); i=np.where(e>.0035)[0]; a=np.concatenate([np.zeros(1600),a,np.zeros(1600)]); a=a[i[0]:i[-1]+3400].copy(); a[:200]*=np.linspace(0,1,200); a[-900:]*=np.linspace(1,0,900)  # generous: soft s, f, h must survive
         r=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); return np.clip(a*min(.13/r,.97/np.abs(a).max()),-1,1)
     def ffm(a,f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','24000','-ac','1','-i','-','-af',f,'-f','f32le','-'],input=np.concatenate([a,np.zeros(1200)]).astype('f4').tobytes(),stdout=subprocess.PIPE,check=True).stdout,'f4').astype(float)
+    def polish(j):
+        a,sr=sf.read(f"clips/raw/{j['f']}.wav"); hi=WHO[j['who']][1]; i=np.where(np.abs(a)>.006)[0]; d=(i[-1]-i[0])/sr; _,c,k,mn=PACE[j['s']]; x=min(1.3,max(1,max(mn,c+k*len(j['t']))/d))
+        if x>1.02 or hi!=1: a=ffm(a,f'asetrate={int(24000*hi)},aresample=24000,atempo={1/hi/x:.4f}')
+        return rapi(a),x
+    if sys.argv[1]=='prepare':  # without listening, when it has to go fast; the check can follow later
+        def one(j):
+            try: sf.write(f"clips/{j['f']}.wav",polish(j)[0],24000)
+            except sf.LibsndfileError: pass  # checked in the meantime
+        J=[j for j in lines() if os.path.exists(f"clips/raw/{j['f']}.wav") and not os.path.exists(f"clips/{j['f']}.wav")]
+        with ThreadPoolExecutor(3) as p: list(p.map(one,J))
+        print('prepared',len(J)); return
     R=mk('en'); old=log(); out=open(f'clips/log{P}.jsonl','a')
     for j in [j for j in lines() if int(j['f'],16)%N==P and os.path.exists(f"clips/raw/{j['f']}.wav")]:
-        r=f"clips/raw/{j['f']}.wav"; a,sr=sf.read(r); t=j['t']; hi=WHO[j['who']][1]
-        i=np.where(np.abs(a)>.006)[0]; d=(i[-1]-i[0])/sr; _,c,k,mn=PACE[j['s']]; x=min(1.3,max(1,max(mn,c+k*len(t))/d))
-        if x>1.02 or hi!=1: a=ffm(a,f'asetrate={int(24000*hi)},aresample=24000,atempo={1/hi/x:.4f}')
-        a=rapi(a); w=lambda s:re.sub(r'\bsh+\b','',norm(s)).replace(' ',''); h=dengar(R,a,sr); q=1. if norm(h) in SAMA.get(norm(t),[]) else difflib.SequenceMatcher(None,w(t),w(h)).ratio()
+        r=f"clips/raw/{j['f']}.wav"; t=j['t']; a,x=polish(j); sr=24000; w=lambda s:re.sub(r'\bsh+\b','',norm(s)).replace(' ',''); h=dengar(R,a,sr); q=1. if norm(h) in SAMA.get(norm(t),[]) else difflib.SequenceMatcher(None,w(t),w(h)).ratio()
         if q>max([y['q'] for y in old.get(j['f'],[])],default=-1): sf.write(f"clips/{j['f']}.wav",a,24000)
         out.write(json.dumps(dict(f=j['f'],t=t,who=j['who'],q=round(q,2),h=h,d=round(len(a)/24000,2),x=round(x,2)),ensure_ascii=False)+'\n'); out.flush(); os.remove(r)
 if sys.argv[1]=='fetch': fetch(sys.argv[2:])
+elif sys.argv[1]=='prepare': check(0,1)
 else: check(int(sys.argv[2]),int(sys.argv[3]))
