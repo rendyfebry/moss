@@ -72,15 +72,17 @@ export const OBROLAN = [
 const ANGKA = ['', '', '', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], INDO = ['', '', '', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas', 'dua belas'];
 export const umur = j => ({ benih: [3, 4, 5], tunas: [4, 5, 6], pohon: [7, 8, 9, 10, 11, 12] })[j].map(n => [`I am ${ANGKA[n]} years old.`, `Umurku ${INDO[n]} tahun.`, `n:${n}`, 'Wow! You are so big!', 'Wow! Kamu sudah besar!']);
 // ---------- packing
-// place: [what is said, picture, words that belong there]
+// place: [what is said, picture, words that belong there]. Every picture (tools/artwork.mjs, x:k-...) already shows an example of what goes there.
+// Only words that fit one place and no other: no train or plane (also toys), no teddy bear (also an animal).
 const kt = s => s.split(' ').map(x => x.replace(/_/g, ' '));
 export const TAS = {
-  hewan: ['Animals go to the farm!', 'x:t-lumbung+', kt('cat dog bird chicken duck goat cow elephant tiger monkey snake crocodile turtle frog rabbit lion zebra fox butterfly')],
-  makanan: ['Food goes to the shop!', 'x:t-kios+', kt('banana apple mango grapes watermelon pineapple coconut strawberry rice egg bread milk cake ice_cream noodles juice')],
-  mainan: ['Toys go to the toy tent!', 'x:t-tenda+', kt('ball doll kite teddy_bear balloon drum yo-yo')],
-  mesin: ['These go to the garage!', 'x:t-stasiun+', kt('car bike bus train plane motorcycle truck helicopter')],
-  baju: ['Clothes go in the suitcase!', 'x:koper', kt('shirt dress shoes cap socks jacket pants')],
+  hewan: ['Animals go on the grass!', 'x:k-rumput', kt('cat dog bird chicken duck goat cow elephant tiger monkey snake crocodile turtle frog rabbit lion zebra fox butterfly')],
+  makanan: ['Food goes in the basket!', 'x:k-keranjang', kt('banana apple mango grapes watermelon pineapple coconut strawberry rice egg bread milk cake ice_cream noodles juice')],
+  mainan: ['Toys go in the toy box!', 'x:k-mainan', kt('ball kite balloon yo-yo')],
+  jalan: ['These go on the road!', 'x:k-jalan', kt('car bike bus motorcycle truck')],
+  baju: ['Clothes go in the closet!', 'x:k-lemari', kt('shirt dress shoes cap socks jacket pants')],
   keluarga: ['The family goes home!', 'x:t-pondok+', kt('mom dad baby grandma grandpa brother sister')],
-  sekolah: ['School things go to school!', 'x:t-sekolah+', kt('book pencil pen ruler scissors')],
-  terbang: ['These can fly!', '☁️', kt('bird butterfly plane helicopter rocket')], renang: ['These can swim!', 'x:kolam', kt('fish turtle crocodile frog octopus')],
-  pantai: ['Moss takes these to the beach!', '⛱️', kt('ball kite cap water ice_cream glasses')], salju: ['Pip takes these to the snow!', '⛄', kt('jacket socks pants')] };
+  sekolah: ['School things go in the backpack!', 'x:k-ransel', kt('book pencil pen ruler scissors')],
+  terbang: ['These can fly!', 'x:k-langit', kt('bird butterfly plane helicopter rocket')], renang: ['These can swim!', 'x:k-kolam', kt('fish turtle crocodile frog octopus')] };
+// places that are not put side by side, and words left out when two places meet
+export const BENTROK = [['mainan', 'jalan']], LEWATI = { 'hewan makanan': ['chicken', 'duck'] };

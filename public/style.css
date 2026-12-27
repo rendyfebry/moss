@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overscroll-behavior:none}
 body{font:450 18px/1.4 Outfit,sans-serif;color:var(--tinta);background:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:4px solid #3a9fc7;outline-offset:3px}ul{list-style:none;padding:0}b{font-weight:650}
-#app{height:100dvh;overflow:hidden;position:relative;display:flex;flex-direction:column}
+#app{height:var(--tg,100dvh);overflow:hidden;position:relative;display:flex;flex-direction:column}
 h1{font-size:28px;font-weight:700;line-height:1.12;text-wrap:balance}h2{font-size:21px;font-weight:650;line-height:1.25}
 .emo{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.emo:not([src]){visibility:hidden}.ik{width:1.5em;height:1.5em;display:block;flex:none}
 .bt{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;opacity:.55}.bt.on{fill:#f7c948;stroke:none;opacity:1}
