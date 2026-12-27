@@ -225,3 +225,7 @@ output{display:block;font-size:38px;font-weight:700;letter-spacing:.1em}.pad{dis
 .kbr{text-align:center}.kbr .bld{display:flex;justify-content:center;gap:10px}.ssp h2{display:flex;align-items:center;gap:12px}.ssp h2 .pic,.ssp h2 svg,.ssp h2 img{width:52px;height:52px;flex:none}.ssp .pls{flex-wrap:wrap;margin-top:12px}.ssp .pls button{display:flex;align-items:center;gap:8px}.ssp .pls button .pic,.ssp .pls button svg,.ssp .pls button img{width:32px;height:32px}
 @media (min-width:700px){.klg{grid-template-columns:250px 1fr;gap:28px}}
 @media (min-width:700px) and (min-height:600px){.kdk{font-size:22px;margin-top:16px}}
+/* the level of a game */
+.kg .lvk{display:inline-block;background:#ffffff38;border-radius:14px;padding:3px 11px;font-weight:650}
+.lvt2{display:flex;align-items:center;justify-content:center;gap:8px}.lvt2 b{width:38px;height:38px;border-radius:50%;background:#ffffff3d;display:grid;place-items:center;font-size:19px}.lvt2 b:first-child,.lvt2 .on{background:#fff;color:var(--tinta)}.lvt2 i{width:44px;height:12px;border-radius:6px;background:#ffffff3d}.lvt2.naik b:last-child{animation:denyut .9s 4}
+
