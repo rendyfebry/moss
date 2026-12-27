@@ -312,19 +312,44 @@ dragon|naga|🐉|I am a dragon. I like hot noodles.
 sloth|kukang|🦥|I am a sloth. Wait for me!
 seal|anjing laut|🦭|I am a seal. Clap your hands!
 bee|lebah|🐝|I am a bee. I make honey.`);
-export const HIAS = k(`palm tree|pohon palem|🌴|5|I am a palm tree. I love the sun!
-flower|bunga|🌺|5|I am a flower. I smell so nice!
-mushroom|jamur|🍄|8|I am a mushroom. I like the rain!
-tent|tenda|⛺|15|I am a tent. Come in and sleep!
-boat|perahu|⛵|15|I am a boat. Let’s sail!
-fountain|air mancur|⛲|20|I am a fountain. Splash, splash!
-train|kereta|🚂|25|I am a train. Choo, choo!
-rainbow|pelangi|🌈|30|I am a rainbow. Look at my colors!
-house|rumah|🏡|35|I am a house. Welcome home!
-carousel|komidi putar|🎠|45|I am a carousel. Round and round we go!
-ferris wheel|bianglala|🎡|60|I am a Ferris wheel. I go up very high!
-castle|istana|🏰|80|I am a castle. A king lives here!`);
-export const TAMANKU = 'Hello! Welcome to my park.';
+// the places a player fills with stickers: [name, indonesian, picture, stars, what it says]. A place opens after BUKA stickers in the one before it.
+// Prices: a first sticker after the first lesson, all of them after about two months of a little play every day.
+export const BUKA = 8, TEMPATKU = [{ id: 'taman', n: 'park', g: '🌴', sapa: 'Hello! Welcome to my park.', h: k(`flower|bunga|🌺|10|I am a flower. I smell so nice!
+mushroom|jamur|🍄|15|I am a mushroom. I like the rain!
+palm tree|pohon palem|🌴|20|I am a palm tree. I love the sun!
+tent|tenda|⛺|25|I am a tent. Come in and sleep!
+boat|perahu|⛵|30|I am a boat. Let’s sail!
+fountain|air mancur|⛲|35|I am a fountain. Splash, splash!
+train|kereta|🚂|40|I am a train. Choo, choo!
+rainbow|pelangi|🌈|45|I am a rainbow. Look at my colors!
+house|rumah|🏡|55|I am a house. Welcome home!
+carousel|komidi putar|🎠|65|I am a carousel. Round and round we go!
+ferris wheel|bianglala|🎡|75|I am a Ferris wheel. I go up very high!
+castle|istana|🏰|90|I am a castle. A king lives here!`) },
+{ id: 'pantai', n: 'beach', g: '⛱️', sapa: 'Hello! Welcome to my beach.', h: k(`seashell|kerang|🐚|40|I am a seashell. Can you hear the sea?
+bucket|ember|🪣|45|I am a bucket. Fill me with sand!
+beach umbrella|payung pantai|⛱️|50|I am a beach umbrella. Sit under me!
+fishing rod|joran|🎣|55|I am a fishing rod. Catch a big fish!
+canoe|kano|🛶|60|I am a canoe. Row, row, row!
+jellyfish|ubur-ubur|🪼|65|I am a jellyfish. Wobble, wobble!
+life ring|pelampung|🛟|70|I am a life ring. I keep you safe!
+coral|karang|🪸|75|I am a coral. Little fish live with me.
+anchor|jangkar|⚓|80|I am an anchor. I am very heavy!
+speedboat|perahu cepat|🚤|95|I am a speedboat. Vroom!
+mermaid|putri duyung|🧜‍♀️|110|I am a mermaid. I can swim and sing!
+island|pulau|🏝️|125|I am an island. The sea is all around me!`) },
+{ id: 'angkasa', n: 'space', g: '🪐', sapa: 'Hello! Welcome to my space.', h: k(`bright star|bintang terang|🌟|60|I am a bright star. Twinkle, twinkle!
+telescope|teleskop|🔭|65|I am a telescope. Look at the stars!
+comet|komet|☄️|70|I am a comet. I have a long tail!
+satellite|satelit|🛰️|75|I am a satellite. Beep, beep!
+full moon|bulan purnama|🌝|80|I am the full moon. Good night!
+alien|makhluk angkasa|👽|90|I am an alien. Nice to meet you!
+planet|planet|🪐|95|I am a planet. Look at my rings!
+space robot|robot angkasa|🤖|100|I am a space robot. I can dance!
+flying saucer|piring terbang|🛸|110|I am a flying saucer. Hop in!
+Earth|bumi|🌍|120|I am the Earth. You live on me!
+astronaut|astronaut|👩‍🚀|135|I am an astronaut. I can float!
+spaceship|pesawat angkasa|🚀|150|I am a spaceship. Three, two, one, go!`) }], HIAS = TEMPATKU.flatMap(t => t.h);
 // stories: page = [scene, english, indonesian, things [picture, x%, y%, width%]]
 export { CERITA } from './stories.js'; export { GERAKAN, GERAKAN_UNIT } from './moves-content.js';
 // spoken help: [english, indonesian]
