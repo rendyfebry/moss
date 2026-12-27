@@ -39,7 +39,8 @@ export const judulTempat = (u, r, ulang) => { const n = TEMPAT[u.id][1]; return 
 export async function bangunkan(e, u, r, hidup) { e.innerHTML = `<div class="dio">${rupaTempat(u, r, { baru: 1 })}</div>`; isiGambar(e); await jeda(700); if (!hidup()) return; const m = e.querySelector('.mbl'), g = m.querySelector('.bgn'); if (!r) { m.classList.replace('tdr2', 'hdp'); m.querySelector('.zz')?.remove(); g.dataset.g += '+'; g.removeAttribute('src'); isiGambar(m); m.classList.add('nyl'); efek('bintang'); X.percik(g, 18); await jeda(750); } for (const w of m.querySelectorAll('.dtg')) { if (!hidup()) return; w.classList.remove('dtg'); w.classList.add('msuk2'); efek('pop'); await jeda(420); } await jeda(1100); }
 export const pesta = u => `<div class="dio">${rupaTempat(u, 3)}</div>`;
 
-// ---------- the word garden
+// ---------- the word garden: hidden for now. true brings it back; while it is false the home page has a plain Review button instead
+export const KEBUN = false;
 const TUMBUH = [0, 0, 1, 2, 3, 4, 4], pot = (w, k, haus) => `<span class="pot"><span class="tnm">${emo(`x:p${TUMBUH[k] || 0}${haus ? '-' : ''}`)}</span><span class="wdh">${emo('x:pot')}<i>${gbr(w[2])}</i></span></span>`;
 export const tahu = () => Object.keys(X.P().kata).filter(en => X.SEMUA.has(en));
 export function kebun() { const p = X.P(), haus = X.jatuh().map(x => x[0][0]), hs = new Set(haus), lain = tahu().filter(en => !hs.has(en)).sort((a, b) => p.kata[b][0] - p.kata[a][0]), n = Math.min(5, haus.length), semua = [...haus, ...lain];
