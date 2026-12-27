@@ -32,7 +32,7 @@ The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Kokor
 
 ## Credits
 
-Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: Kokoro (Apache 2.0).
+Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: Kokoro (Apache 2.0). Letter sounds: Open Letter Sounds (CC0) and Ramble Hollow (MIT), see `tools/letter-sounds`.
 
 ## Levels
 
@@ -47,5 +47,5 @@ At most three players per device; the x on the player list removes one after a c
 
 Every round for ages 3-12 also has steps without a right or wrong answer (`public/js/speak-and-move.js`, woven in by `sisip`). **Remember and say it**: a picture, the child says the word (or, in lessons without words, a sentence of the round), hears the word and can compare it with their own voice. The recording stays in memory and is never sent or judged. One word is asked for in the middle of the round and comes back near the end. **Do it with Moss**: Moss acts a word out and the child copies (always for ages 3-6, sometimes for 7-12). After the second round of a lesson the result page offers the story that uses the same words.
 
-Phonics has no lessons of its own: every round for ages 3-12 has a few phonics steps woven in between its words and letters (`anyam` in `lesson-builder.js`, `untai` in `phonics.js`; which sounds each lesson brings is in `FONIK` in `curriculum.js`). `public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds come from `tools/record-sounds.py`, which cuts them out of spoken words.
+Phonics has no lessons of its own: every round for ages 3-12 has a few phonics steps woven in between its words and letters (`anyam` in `lesson-builder.js`, `untai` in `phonics.js`; which sounds each lesson brings is in `FONIK` in `curriculum.js`). `public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds are ready-made recordings in `tools/letter-sounds`.
 
