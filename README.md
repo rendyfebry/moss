@@ -2,7 +2,8 @@
 
 A web game that teaches English to children and teenagers aged 3 and up whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/player-figures.mjs) stars in lessons, talks, songs and the park.
 
-- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 22 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, zigzag cards to match by dragging, …)
+- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 23 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, broken cookies to match by dragging, packing things where they belong, …)
+- The lessons are places in a valley (`public/js/valley.js`): each is asleep until its first round is done, then the lights go on and friends from that lesson move in. Every word met is a plant in the garden; it grows while it is remembered and is thirsty when it is time to practise it
 - 3 games (hide and seek, Pip's flight, animal shop), 6 short talks with the characters, 26 read-along stories with small questions on the way (18 of them reuse the words of one lesson)
 - Quiet by default: it speaks the question, when a speaker is tapped, and the animals in the park; "Talks along" on the parents page brings back praise and names of things touched
 - Games are earned: each finished lesson gives 2 (parents choose 1, 2, 3 or no limit). Level and all settings are behind the parent gate
@@ -24,7 +25,7 @@ cd public && python3 -m http.server 8000
 
 Units, sentences and tips: `public/js/curriculum.js`. Stories: `public/js/stories.js` (`u` = the lesson a story belongs to). What to act out for a word: `public/js/moves-content.js`. Games and talks (and the songs, which are switched off for now): `public/js/game-content.js`. After a change, run `node tools/manifest.mjs`, then:
 
-- `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters) and `node tools/icons.mjs` the app icon and the link preview
+- `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters, `tools/valley-art.mjs` the valley and the garden) and `node tools/icons.mjs` the app icon and the link preview
 - `python tools/record-voices.py 0 1` records missing voice lines, `python tools/pack-audio.py` packs them
 - `node tools/stamp.mjs` always last: it stamps the addresses of sounds and pictures, so nobody hears an old recording from a cache
 - `python tools/render-songs.py [song id]` renders the songs (music and chanting are made from scratch)
@@ -46,7 +47,7 @@ At most three players per device; the x on the player list removes one after a c
 
 ## Phonics
 
-Every round for ages 3-12 also has steps without a right or wrong answer (`public/js/speak-and-move.js`, woven in by `sisip`). **Remember and say it**: a picture, the child says the word (or, in lessons without words, a sentence of the round), hears the word and can compare it with their own voice. The recording stays in memory and is never sent or judged. One word is asked for in the middle of the round and comes back near the end. **Do it with Moss**: Moss acts a word out and the child copies (always for ages 3-6, sometimes for 7-12). After the second round of a lesson the result page offers the story that uses the same words.
+Every round for ages 3-12 also has steps without a right or wrong answer (`public/js/speak-and-move.js`, woven in by `sisip`). **Remember and say it**: a picture with a spoken question ("What animal is this?"), the child says the word (in lessons without words Moss first says a whole sentence, then one word of it becomes a gap and the child says it all), hears the word and can compare it with their own voice. The recording stays in memory and is never sent or judged. One word is asked for in the middle of the round and comes back near the end. **Do it with Moss**: Moss acts a word out and the child copies (always for ages 3-6, sometimes for 7-12). After the second round of a lesson the result page offers the story that uses the same words.
 
 Phonics has no lessons of its own: every round for ages 3-12 has a few phonics steps woven in between its words and letters (`anyam` in `lesson-builder.js`, `untai` in `phonics.js`; which sounds each lesson brings is in `FONIK` in `curriculum.js`). `public/js/phonics.js`: ages 3-4 hear a sound and find what starts with it, 4-6 blend letters into words (c-a-t), 7-12 meet letter pairs (sh, ch, th, ee, oo, ai). The sounds are ready-made recordings in `tools/letter-sounds`.
 

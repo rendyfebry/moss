@@ -5,7 +5,7 @@
 // Every round for these ages also has a thread of phonics (and of letters, from 3 years on) mixed in between its own steps.
 // and two or three steps without a right or wrong answer: remember a word and say it, and act a word out with Moss.
 // Rules: no question twice in a round, no activity or word twice in a row when it can be avoided, and what came up lately comes up last.
-import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { sisip } from './speak-and-move.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
+import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { sisip } from './speak-and-move.js'; import { buat } from './sorting.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
 let X; export const pasang = x => X = x;
 const IDS = K.JENJANG.map(j => j.id), tk = j => IDS.indexOf(j); export const layak = u => tk(u.j) <= tk(X.P().j);
 // with English-only help these topics have no pictures that settle the meaning, so fill-in questions replace the matching ones
@@ -25,6 +25,7 @@ const mulaiSt = () => ({ jenis: {}, akhir: '', sudah: new Set(), balon: 0 });
 
 // activities with several words at once
 function kelompok(W, r, st, u, { cocok = true, utama = [] } = {}) { const j = X.P().j, B = beda([...acak(utama), ...acak(W)], 6), o = {}; if (B.length >= 4) { o.hilang = () => { const s = acak(B.slice(0, j === 'benih' ? 3 : 4)); return { ws: s, w: ambil(s), lain: beda(acak(W), 2, s) }; }; o.urut = () => ({ ws: acak(B.slice(0, j === 'benih' ? 3 : 4)), n: j === 'benih' ? 2 : 3 }); } if (B.length >= 3) o.kartu = () => ({ ws: B.slice(0, j === 'benih' ? 3 : j === 'tunas' ? 3 + (r > 1) : 4), teks: j === 'pohon' }); if (u?.makan) o.suap = () => { const w = ambil(r > 1 ? W.filter(w => K.HITUNG.includes(w[0])) : utama.length ? utama : W); return { w, n: r > 1 ? 2 + (Math.random() * 3 | 0) : undefined, lain: beda(acak(K.makanan), 3, [w]) }; };
+  { const m = buat(W); if (m) o.kemas = () => m; }
   return { ambil(n) { const h = []; for (let i = 0; i < n; i++) { const t = pilihJenis(Object.keys(o).filter(t => !h.some(q => q.t === t) && !(st.jenis[t] > 0)), st); if (!t) break; const q = o[t](); if (q.w && t === 'hilang' && q.lain.length < 2) { delete o[t]; i--; continue; } h.push(catatSoal({ t, ...q }, st)); } return h; } }; }
 // the zigzag cards, always with this lesson's own words, letters, colours or numbers
 function kartuCocok(u, r, ws) { const W = K.kata(u), C = (m, x) => x.length === 3 ? [{ t: 'cocok', m, ws: x }] : [], tiga = () => beda([...acak(ws), ...(r ? acak(W) : [])], 3), pil = [() => C('bunyi', tiga())];
@@ -33,10 +34,10 @@ function kartuCocok(u, r, ws) { const W = K.kata(u), C = (m, x) => x.length === 
   if (u.id === 'sifat' && r) pil.push(() => C('lawan', acak([['big', 'small'], ['hot', 'cold'], ['fast', 'slow'], ['new', 'old']]).slice(0, 3).map(l => acak(l).map(n => W.find(w => w[0] === n))))); return segar(pil.map((f, i) => [u.id + i, f]), 1, 'cocok')[0][1](); }
 
 // what a step is really about: tracing "a" and picking the ant belong together, and so do a word and a sentence with that word
-const pokok = q => q.t === 'ingat' ? q.ws.map(w => w[0]) : q.t === 'tiru' ? [q.w?.[0] || q.p] : q.t === 'bunyi' ? [q.g, ...q.ws.map(w => w[0])] : q.t === 'bunyihuruf' ? [q.g] : q.t === 'bunyiawal' ? [q.w[0], q.g] : q.h ? [q.h[0], q.h[1]] : q.w ? [q.w[0]] : q.k ? [q.k] : q.t === 'cocok' || q.t === 'kartu' || q.t === 'urut' ? (q.ws || q.hs).flatMap(x => q.hs ? [x[0], x[1]] : [x.en || x[0]]) : q.s ? [q.s.en] : [], RAMAI = ['kartu', 'hilang', 'urut', 'cocok'];
+const pokok = q => q.t === 'ingat' ? q.ws.map(w => w[0]) : q.t === 'tiru' ? [q.w?.[0] || q.p] : q.t === 'bunyi' ? [q.g, ...q.ws.map(w => w[0])] : q.t === 'bunyihuruf' ? [q.g] : q.t === 'bunyiawal' ? [q.w[0], q.g] : q.h ? [q.h[0], q.h[1]] : q.w ? [q.w[0]] : q.k ? [q.k] : ['cocok', 'kartu', 'urut', 'kemas'].includes(q.t) ? (q.ws || q.hs).flatMap(x => q.hs ? [x[0], x[1]] : [x.en || x[0]]) : q.s ? [q.s.en] : [], RAMAI = ['kartu', 'hilang', 'urut', 'cocok', 'kemas'];
 const memuat = (s, w) => s.includes(' ') && w.length > 2 && !w.includes('.') && new RegExp(`\\b${w}\\b`, 'i').test(s);
 // 0 = different things, 1 = a card game that includes the word, 3 = the same thing again
-export function mirip(a, b) { if (!a || !b) return 0; if (a.t === 'besar') a = a.qs.at(-1); if (b.t === 'besar') b = b.qs[0]; const x = pokok(a), y = pokok(b); if (!x.some(m => y.some(n => m === n || memuat(m, n) || memuat(n, m)))) return 0; return [a, b].some(q => ['kartu', 'urut', 'cocok'].includes(q.t)) ? 1 : 3; }
+export function mirip(a, b) { if (!a || !b) return 0; if (a.t === 'besar') a = a.qs.at(-1); if (b.t === 'besar') b = b.qs[0]; const x = pokok(a), y = pokok(b); if (!x.some(m => y.some(n => m === n || memuat(m, n) || memuat(n, m)))) return 0; return [a, b].some(q => ['kartu', 'urut', 'cocok', 'kemas'].includes(q.t)) ? 1 : 3; }
 // order: of many shuffles take the one where neighbours differ most, in activity and in content; also looks one step further back
 export function tata(a, sebelum = []) { let o = a, m = 1e9; for (let k = 0; k < 70 && m; k++) { const s = acak(a), l = [...sebelum.slice(-2), ...s]; let n = 0; for (let i = Math.max(1, l.length - s.length); i < l.length; i++) n += (l[i].t === l[i - 1].t) * 4 + mirip(l[i - 1], l[i]) * 4 + (RAMAI.includes(l[i].t) && RAMAI.includes(l[i - 1].t)) + (i > 1 && mirip(l[i - 2], l[i]) > 1); if (n < m) { m = n; o = s; } } return o; }
 // where a missed question may come back: at least two steps later and not beside the same thing (-1 = no such place, then it waits for the next review)
@@ -60,7 +61,7 @@ function rakit(u, r) { const st = mulaiSt(), j = X.P().j;
   if (!u) return ulangi(st); const W = K.kata(u);
   if (u.huruf) return huruf(u, r, st, W); if (j !== 'pohon' || u.j !== 'pohon') return kata(u, r, st, W); return kalimat(u, r, st, W); }
 
-function ulangi(st) { const ws = X.jatuh().slice(0, 8), W = ws.map(x => x[0]), dari = w => { const x = K.kata(ws.find(y => y[0] === w)[1]); return x.length > 4 ? x : X.semua(); }, q = acak(W).map(w => satuan(w, dari(w), 1, st)), tiga = beda(acak(W), 3); if (tiga.length === 3) q.push({ t: 'cocok', m: X.P().j === 'pohon' ? ambil(['bunyi', 'nama']) : 'bunyi', ws: tiga }); q.push(...kelompok(W, 1, st).ambil(1)); return [...tata(q), { t: 'besar', qs: tata(acak(W).slice(0, 4).map(w => satuan(w, dari(w), 1, { ...st, balon: 1 }, ['eja', 'balon']))) }]; }
+function ulangi(st) { const jt = X.jatuh().slice(0, 5), ws = [...jt, ...X.nanti().slice(0, Math.max(0, 5 - jt.length))], W = ws.map(x => x[0]), dari = w => { const x = K.kata(ws.find(y => y[0] === w)[1]); return x.length > 4 ? x : X.semua(); }, q = acak(W).map(w => satuan(w, dari(w), 1, st)), tiga = beda(acak(W), 3); if (tiga.length === 3) q.push({ t: 'cocok', m: X.P().j === 'pohon' ? ambil(['bunyi', 'nama']) : 'bunyi', ws: tiga }); q.push(...kelompok(W, 1, st).ambil(1)); return [...tata(q), { t: 'besar', qs: tata(acak(W).slice(0, 3).map(w => satuan(w, dari(w), 1, { ...st, balon: 1 }, ['eja', 'balon']))) }]; }
 
 function kata(u, r, st, W) { const b = Math.ceil(W.length / 2), bos = w => satuan(w, W, r, st, ['balon', 'eja']);
   if (r < 2) { const ws = acak(r ? W.slice(b) : W.slice(0, b)), dari = r ? W : W.slice(0, Math.max(4, b)), G = kelompok(r ? W : ws, r, st, u, { utama: ws }); const [q, sisa] = ajar(ws, w => ({ t: 'kenal', w }), w => satuan(w, dari, r, st)); const akhir = tata([...sisa.map(w => satuan(w, dari, r, st)), ...kartuCocok(u, r, ws), ...G.ambil(1)], q); return [...q, ...akhir, ...penutup(() => acak(ws).slice(0, 4).map(bos), () => G.ambil(1))]; }
