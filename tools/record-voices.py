@@ -9,6 +9,9 @@ HERE=os.path.dirname(os.path.abspath(__file__)); D=os.environ.get('MOSS_DATA','/
 WHO={'teacher':('a33f7a4c-100f-41cf-a1fd-5822e8fc253f',1),'moss':('2d5b8c3a-116c-4741-acaf-ba4fa289eba2',1),'pip':('050f5a7a-9d2b-4b76-84e3-2d056a0a3eb0',1.16),'story':('a2364c9d-1fe3-4553-9eff-100c4fe5ffc8',1),'anak':('aef96ff9-4578-4b5d-9744-7fb347cbe4d4',1),'remaja':('ec1e269e-9ca0-402f-8a18-58e0e022355a',1)}
 # pace of the app -> (speed asked from the model, b, c, d): a line of n letters should take b + c*n seconds, at least d (the model talks faster than children can follow, so it is stretched, same pitch)
 PACE={.66:(.6,.2,.09,.85),.76:(.62,.15,.075,.75),.85:(.7,0,.068,.7),.92:(.78,0,.06,.65)}
+# letter names the model reads as a sound or a word: said in exact sounds
+NAME={'A':'eɪ','C':'s|i','E':'i','G':'dʒ|i','I':'aɪ','O':'oʊ','U':'j|u','Y':'w|aɪ'}
+exact=lambda t: re.sub(r'^([A-Z])\.',lambda m:f"<<ˈ|{NAME[m[1]]}>>." if m[1] in NAME else m[0],t)
 def lines():
     seen=set()
     for g,l in [*L['en'].items(),('petunjuk',list(L['petunjuk'].values()))]:
@@ -33,7 +36,7 @@ def fetch(want):
     print(len(J),'lines',sum(len(j['t']) for j in J),'letters'); stop=[]
     def one(j):
         if stop: return
-        t=re.sub(r'\bShh\b','<<ʃ|ʃ|ʃ>>',j['t']); t=t if t[-1] in '.!?' else t+'.'; o=f"clips/raw/{j['f']}.tmp"
+        t=re.sub(r'\bShh\b','<<ʃ|ʃ|ʃ>>',j['t']); t=t if t[-1] in '.!?' else t+'.'; t=exact(t) if j['n'] else t; o=f"clips/raw/{j['f']}.tmp"
         b={'model_id':'sonic-3.6','transcript':t,'voice':{'id':WHO[j['who']][0]},'language':'en','output_format':{'container':'wav','encoding':'pcm_s16le','sample_rate':24000},'generation_config':{'speed':min(1,PACE[j['s']][0]+[0,.12,.25][j['n']])}}
         h=['-H','Authorization: Bearer '+os.environ['CARTESIA_API_KEY']] if os.environ.get('CARTESIA_API_KEY') else []
         for w in range(4):
@@ -46,14 +49,14 @@ def fetch(want):
 def check(P,N):
     sys.path.insert(0,D); import numpy as np, soundfile as sf; from asr import mk,dengar
     num=dict(zip('0 1 2 3 4 5 6 7 8 9 10'.split(),'zero one two three four five six seven eight nine ten'.split()))
-    norm=lambda s:' '.join(num.get(w,w) for w in re.sub(r"[^a-z0-9' ]",' ',s.lower().replace('-',' ')).split())
+    norm=lambda s:' '.join(num.get(w,w) for w in re.sub(r"[^a-z0-9' ]",' ',s.lower().replace('-',' ').replace('’',"'")).split())
     SAMA={'y':['why'],'u':['you'],'o':['oh'],'write':['right'],'y y is for yo yo':['why why is for yo yo'],'b':['be','bee'],'c':['see','sea'],'t':['tea'],'i':['eye'],'eye':['i'],'r':['are'],'p':['pea'],'q':['queue'],'k':['kay','okay'],'j':['jay'],'bee':['b','be'],'e':['ee'],'s':['ess'],'my name is budi':['my name is boody','my name is budi','my name is bootie']}
     def rapi(a,sr=24000):
         e=np.abs(a); i=np.where(e>.0035)[0]; a=np.concatenate([np.zeros(1600),a,np.zeros(1600)]); a=a[i[0]:i[-1]+3400].copy(); a[:200]*=np.linspace(0,1,200); a[-900:]*=np.linspace(1,0,900)  # generous: soft s, f, h must survive
         r=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); return np.clip(a*min(.13/r,.97/np.abs(a).max()),-1,1)
     def ffm(a,f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','24000','-ac','1','-i','-','-af',f,'-f','f32le','-'],input=np.concatenate([a,np.zeros(1200)]).astype('f4').tobytes(),stdout=subprocess.PIPE,check=True).stdout,'f4').astype(float)
     R=mk('en'); old=log(); out=open(f'clips/log{P}.jsonl','a')
-    for j in [j for j in lines() if os.path.exists(f"clips/raw/{j['f']}.wav")][P::N]:
+    for j in [j for j in lines() if int(j['f'],16)%N==P and os.path.exists(f"clips/raw/{j['f']}.wav")]:
         r=f"clips/raw/{j['f']}.wav"; a,sr=sf.read(r); t=j['t']; hi=WHO[j['who']][1]
         i=np.where(np.abs(a)>.006)[0]; d=(i[-1]-i[0])/sr; _,c,k,mn=PACE[j['s']]; x=min(1.3,max(1,max(mn,c+k*len(t))/d))
         if x>1.02 or hi!=1: a=ffm(a,f'asetrate={int(24000*hi)},aresample=24000,atempo={1/hi/x:.4f}')

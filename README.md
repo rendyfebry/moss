@@ -35,15 +35,15 @@ A family code (12 letters and digits, or its QR picture) connects devices withou
 Units, sentences and tips: `public/js/curriculum.js`. Stories: `public/js/stories.js` (`u` = the lesson a story belongs to). What to act out for a word: `public/js/moves-content.js`. Games and talks (and the songs, which are switched off for now): `public/js/game-content.js`. After a change, run `node tools/manifest.mjs`, then:
 
 - `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters, `tools/valley-art.mjs` the valley and the garden) and `node tools/icons.mjs` the app icon and the link preview
-- `python tools/record-voices.py 0 1` records missing voice lines, `python tools/pack-audio.py` packs them
+- `python tools/record-voices.py fetch` records missing voice lines with Cartesia, `python tools/record-voices.py check 0 1` slows and checks them, `python tools/pack-audio.py` packs them. A line without a new clip is taken from the sounds already in the app, so name what is new: `fetch "the new line"`
 - `node tools/stamp.mjs` always last: it stamps the addresses of sounds and pictures, so nobody hears an old recording from a cache
 - `python tools/render-songs.py [song id]` renders the songs (music and chanting are made from scratch)
 
-The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Kokoro and Whisper models and the npm package `@iconify-json/noto`.
+The tools need Playwright, ffmpeg and a data folder (`MOSS_DATA`) with the Whisper model (and Kokoro for the songs) and the npm package `@iconify-json/noto`.
 
 ## Credits
 
-Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: Kokoro (Apache 2.0). Letter sounds: Open Letter Sounds (CC0) and Ramble Hollow (MIT), see `tools/letter-sounds`.
+Object pictures are adapted from Noto Emoji (Google, Apache 2.0). Moss, Juno, Pip, the people and the scenes were drawn for this project. Fonts: Outfit and Andika (SIL OFL 1.1). Voices: made with Cartesia. Letter sounds: Open Letter Sounds (CC0) and Ramble Hollow (MIT), see `tools/letter-sounds`.
 
 ## Levels
 
