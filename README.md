@@ -2,8 +2,10 @@
 
 A web game that teaches English to children and teenagers aged 3 and up whose first language is not English. Everything on screen is English; pictures and sound carry the meaning. The player's own figure (drawn at three ages by tools/player-figures.mjs) stars in lessons, talks, songs and the park.
 
-- 31 units with 3 rounds each, in three levels (3–4, 4–6, 7–12), 23 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, broken cookies to match by dragging, packing things where they belong, …)
-- The lessons are places on a map (`public/js/valley.js`), one land per level with a trail that winds around lakes, over bridges and past hills; the child's figure walks it. Places and trail are numbers in `public/js/valley-map.js`, from which the ground is drawn too (run `node tools/artwork.mjs` after a change). Each place is asleep until its first round is done, then the lights go on and friends from that lesson move in. Every word met is a plant in the garden; it grows while it is remembered and is thirsty when it is time to practise it
+- A journey (`public/js/journey.js`): three levels (3–4, 4–6, 7–12), 10 units a level, 10 steps a unit. Steps are not equally long on purpose: a video to watch, a story, a short game, sounds, speaking, a talk, a whole lesson, and a big challenge at the end. A unit opens when the one before it is finished; what was done before the journey had steps still counts. `node tools/test-journey.mjs` checks that everything a step points to exists, recordings included
+- 37 topics with 3 rounds each and 23 kinds of activity, dealt afresh every round by `public/js/lesson-builder.js` (tracing, spelling, broken cookies to match by dragging, packing things where they belong, …). A journey unit teaches one or two of them
+- Videos (`public/js/film.js`) are played live from the pictures and recorded lines that are already in the app, so there are no video files
+- Every unit has its own theme and map (`public/js/valley.js`): the child's figure walks a trail past its ten steps. Trail and places come from `public/js/valley-map.js`, the ground is drawn from the same numbers by `node tools/maps.mjs [unit]` (run it after a change there). A lesson's place is asleep until it is done, then the lights go on and friends from that lesson move in
 - 3 games (hide and seek, Pip's flight, animal shop), 6 short talks with the characters, 26 read-along stories with small questions on the way (18 of them reuse the words of one lesson)
 - Quiet by default: it speaks the question, when a speaker is tapped, and the animals in the park; "Talks along" on the parents page brings back praise and names of things touched
 - Games are earned: each finished lesson gives 2 (parents choose 1, 2, 3 or no limit). Level and all settings are behind the parent gate
@@ -32,7 +34,7 @@ A family code (12 letters and digits, or its QR picture) connects devices withou
 
 ## Content
 
-Units, sentences and tips: `public/js/curriculum.js`. Stories: `public/js/stories.js` (`u` = the lesson a story belongs to). What to act out for a word: `public/js/moves-content.js`. Games and talks (and the songs, which are switched off for now): `public/js/game-content.js`. After a change, run `node tools/manifest.mjs`, then:
+The order of units and steps: `public/js/journey.js`. Topics, sentences and tips: `public/js/curriculum.js`. Stories: `public/js/stories.js` (`u` = the lesson a story belongs to). What to act out for a word: `public/js/moves-content.js`. Games and talks (and the songs, which are switched off for now): `public/js/game-content.js`. After a change, run `node tools/manifest.mjs`, then:
 
 - `node tools/artwork.mjs` draws all pictures (`tools/characters.mjs` holds the characters, `tools/valley-art.mjs` the valley and the garden) and `node tools/icons.mjs` the app icon and the link preview
 - `python tools/record-voices.py fetch` records missing voice lines with Cartesia, `python tools/record-voices.py check 0 1` slows and checks them, `python tools/pack-audio.py` packs them. A line without a new clip is taken from the sounds already in the app, so name what is new: `fetch "the new line"`
