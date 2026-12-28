@@ -74,6 +74,22 @@ water|air|💧
 cake|kue|🍰
 ice cream|es krim|🍦
 noodles|mi|🍜`) },
+  { id: 'laut', e: 'In the sea', j: 'benih', n: 'Di laut', w: k(`dolphin|lumba-lumba|🐬
+whale|paus|🐳
+shark|hiu|🦈
+octopus|gurita|🐙
+crab|kepiting|🦀
+seal|anjing laut|🦭
+jellyfish|ubur-ubur|🪼
+turtle|kura-kura|🐢`) },
+  { id: 'kebun', e: 'In the garden', j: 'benih', n: 'Di kebun', w: k(`flower|bunga|🌺
+tree|pohon|🌳
+bee|lebah|🐝
+butterfly|kupu-kupu|🦋
+snail|siput|🐌
+mushroom|jamur|🍄
+rabbit|kelinci|🐇
+sun|matahari|☀️`) },
 
   { id: 'huruf1', e: 'Letters S A T P I N', j: 'tunas', n: 'Huruf S A T P I N', huruf: k(`s|sun|matahari|☀️
 a|apple|apel|🍎
@@ -89,12 +105,6 @@ crocodile|buaya|🐊
 turtle|kura-kura|🐢
 butterfly|kupu-kupu|🦋
 frog|katak|🐸`) },
-  { id: 'huruf2', e: 'Letters C E H R M D', j: 'tunas', n: 'Huruf C E H R M D', huruf: k(`c|cat|kucing|🐈
-e|egg|telur|🥚
-h|hat|topi|🎩
-r|rabbit|kelinci|🐇
-m|moon|bulan|🌙
-d|dog|anjing|🐕`), eja: ['cat', 'hat', 'egg'] },
   { id: 'kendaraan', e: 'Vroom, vroom', j: 'tunas', n: 'Brum brum', w: k(`bus|bus|🚌
 train|kereta|🚆
 plane|pesawat|✈️
@@ -103,12 +113,12 @@ motorcycle|sepeda motor|🏍️
 truck|truk|🚚
 helicopter|helikopter|🚁
 rocket|roket|🚀`) },
-  { id: 'huruf3', e: 'Letters G O U L F B', j: 'tunas', n: 'Huruf G O U L F B', huruf: k(`g|goat|kambing|🐐
-o|octopus|gurita|🐙
-u|umbrella|payung|☂️
-l|lion|singa|🦁
-f|fish|ikan|🐟
-b|ball|bola|⚽`), eja: ['dog', 'bus', 'bed'] },
+  { id: 'huruf2', e: 'Letters C E H R M D', j: 'tunas', n: 'Huruf C E H R M D', huruf: k(`c|cat|kucing|🐈
+e|egg|telur|🥚
+h|hat|topi|🎩
+r|rabbit|kelinci|🐇
+m|moon|bulan|🌙
+d|dog|anjing|🐕`), eja: ['cat', 'hat', 'egg'] },
   { id: 'cuaca', e: 'Look up', j: 'tunas', n: 'Lihat ke langit', w: k(`sun|matahari|☀️
 rain|hujan|🌧️
 cloud|awan|☁️
@@ -117,10 +127,6 @@ star|bintang|⭐
 moon|bulan|🌙
 wind|angin|🌬️
 snow|salju|❄️`) },
-  { id: 'huruf4', e: 'Letters J K W V', j: 'tunas', n: 'Huruf J K W V', huruf: k(`j|juice|jus|🧃
-k|key|kunci|🔑
-w|watch|jam tangan|⌚
-v|violin|biola|🎻`), eja: ['key', 'cow', 'pen'] },
   { id: 'baju', e: 'What to wear', j: 'tunas', n: 'Pakai baju apa?', w: k(`shirt|kaus|👕
 dress|gaun|👗
 shoes|sepatu|👟
@@ -129,10 +135,12 @@ socks|kaus kaki|🧦
 jacket|jaket|🧥
 pants|celana|👖
 glasses|kacamata|👓`) },
-  { id: 'huruf5', e: 'Letters Y Z Q X', j: 'tunas', n: 'Huruf Y Z Q X', huruf: k(`y|yo-yo|yo-yo|🪀
-z|zebra|zebra|🦓
-q|queen|ratu|p:queen
-x|fox|rubah|🦊`), eja: ['fox', 'box', 'bee'] },
+  { id: 'huruf3', e: 'Letters G O U L F B', j: 'tunas', n: 'Huruf G O U L F B', huruf: k(`g|goat|kambing|🐐
+o|octopus|gurita|🐙
+u|umbrella|payung|☂️
+l|lion|singa|🦁
+f|fish|ikan|🐟
+b|ball|bola|⚽`), eja: ['dog', 'bus', 'bed'] },
   { id: 'gerak', e: 'Move!', j: 'tunas', n: 'Bergerak!', w: k(`run|berlari|p:run
 walk|berjalan|p:walk
 swim|berenang|p:swim
@@ -149,6 +157,46 @@ scared|takut|p:scared
 surprised|kaget|p:surprised
 sick|sakit|p:sick
 hungry|lapar|p:hungry`) },
+  { id: 'huruf4', e: 'Letters J K W V', j: 'tunas', n: 'Huruf J K W V', huruf: k(`j|juice|jus|🧃
+k|key|kunci|🔑
+w|watch|jam tangan|⌚
+v|violin|biola|🎻`), eja: ['key', 'cow', 'pen'] },
+  { id: 'safari', e: 'At the zoo', j: 'tunas', n: 'Di kebun binatang', w: k(`giraffe|jerapah|🦒
+lion|singa|🦁
+zebra|zebra|🦓
+kangaroo|kanguru|🦘
+panda|panda|🐼
+koala|koala|🐨
+penguin|penguin|🐧
+owl|burung hantu|🦉`) },
+  { id: 'pantai', e: 'At the beach', j: 'tunas', n: 'Di pantai', w: k(`seashell|kerang|🐚
+bucket|ember|🪣
+boat|perahu|⛵
+crab|kepiting|🦀
+palm tree|pohon palem|🌴
+beach umbrella|payung pantai|⛱️
+fishing rod|joran|🎣
+island|pulau|🏝️`) },
+  { id: 'huruf5', e: 'Letters Y Z Q X', j: 'tunas', n: 'Huruf Y Z Q X', huruf: k(`y|yo-yo|yo-yo|🪀
+z|zebra|zebra|🦓
+q|queen|ratu|p:queen
+x|fox|rubah|🦊`), eja: ['fox', 'box', 'bee'] },
+  { id: 'dapur', e: 'In the kitchen', j: 'tunas', n: 'Di dapur', w: k(`cup|cangkir|☕
+spoon|sendok|🥄
+pan|wajan|🍳
+cheese|keju|🧀
+tomato|tomat|🍅
+juice|jus|🧃
+bread|roti|🍞
+egg|telur|🥚`) },
+  { id: 'angkasa', e: 'Up in space', j: 'tunas', n: 'Di luar angkasa', w: k(`astronaut|astronaut|👩‍🚀
+alien|makhluk angkasa|👽
+planet|planet|🪐
+comet|komet|☄️
+telescope|teleskop|🔭
+spaceship|pesawat angkasa|🚀
+Earth|bumi|🌍
+space robot|robot angkasa|🤖`) },
 
   { id: 'salam', e: 'Hello, friend', j: 'pohon', n: 'Halo, teman', rahasia: ['Menyapa itu gampang', 'Orang Inggris bertanya <b>How are you?</b> saat bertemu. Jawab saja: <b>I am fine, thank you.</b>', 'Saying hello', 'When you meet a friend, ask <b>How are you?</b> The answer is <b>I am fine, thank you.</b>'], s: k(`Good [morning], mom!|night|sorry|Selamat pagi, Bu!|🌅
 Good [night], Dad.|morning|hello|Selamat tidur, Ayah.|🌙
@@ -160,6 +208,15 @@ Nice to [meet] you.|name|are|Senang bertemu kamu.|c:moss-dadah
 [Please] help me.|Goodbye|Morning|Tolong bantu aku.|c:aku-sedih
 I am [sorry].|please|you|Maaf, ya.|p:sad
 [Goodbye]! See you tomorrow.|Hello|Please|Dadah! Sampai besok.|c:aku-dadah`) },
+  { id: 'tobe', e: 'I am, you are', j: 'pohon', n: 'I am, you are, she is', rahasia: ['Tiga sahabat: am, is, are', 'Kita bilang "Aku lapar". Bahasa Inggris butuh penghubung: I <b>am</b> hungry. <b>I am</b>, <b>you/we/they are</b>, <b>he/she/it is</b>.', 'Three best friends', 'I <b>am</b>. You, we and they <b>are</b>. He, she and it <b>is</b>.'], s: k(`I [am] hungry.|is|are|Aku lapar.|p:hungry
+She [is] happy.|am|are|Dia senang.|p:happy
+They [are] sad.|is|am|Mereka sedih.|2:p:sad
+You [are] my friend.|is|am|Kamu temanku.|c:moss-dadah
+He [is] sick.|are|am|Dia sakit.|p:sick
+We [are] sleepy.|is|am|Kami mengantuk.|2:p:sleepy
+It [is] a rabbit.|are|am|Itu seekor kelinci.|🐇
+The cat [is] small.|are|am|Kucing itu kecil.|🐈
+I [am] a student.|is|are|Aku seorang murid.|p:girl`) },
   { id: 'sekolah', e: 'At school', j: 'pohon', n: 'Di sekolah', w: k(`book|buku|📕
 pencil|pensil|✏️
 pen|pulpen|🖊️
@@ -199,15 +256,6 @@ We eat [hot] noodles.|noodles|Kami makan mi panas.|🍜
 He drinks [cold] milk.|milk|Dia minum susu dingin.|🥛
 The turtle is [slow].|fast|Kura-kura itu lambat.|🐢
 It is a yellow [banana].|yellow|Itu pisang kuning.|🍌`) },
-  { id: 'tobe', e: 'I am, you are', j: 'pohon', n: 'I am, you are, she is', rahasia: ['Tiga sahabat: am, is, are', 'Kita bilang "Aku lapar". Bahasa Inggris butuh penghubung: I <b>am</b> hungry. <b>I am</b>, <b>you/we/they are</b>, <b>he/she/it is</b>.', 'Three best friends', 'I <b>am</b>. You, we and they <b>are</b>. He, she and it <b>is</b>.'], s: k(`I [am] hungry.|is|are|Aku lapar.|p:hungry
-She [is] happy.|am|are|Dia senang.|p:happy
-They [are] sad.|is|am|Mereka sedih.|2:p:sad
-You [are] my friend.|is|am|Kamu temanku.|c:moss-dadah
-He [is] sick.|are|am|Dia sakit.|p:sick
-We [are] sleepy.|is|am|Kami mengantuk.|2:p:sleepy
-It [is] a rabbit.|are|am|Itu seekor kelinci.|🐇
-The cat [is] small.|are|am|Kucing itu kecil.|🐈
-I [am] a student.|is|are|Aku seorang murid.|p:girl`) },
   { id: 'rumah', e: 'Where is my cat?', j: 'pohon', n: 'Di mana kucingku?', w: k(`house|rumah|🏠
 bed|tempat tidur|🛏️
 door|pintu|🚪
@@ -265,14 +313,6 @@ They [play] ball every Sunday.|plays|playing|Mereka main bola tiap Minggu.|⚽
 Mom [reads] a book at night.|read|reading|Ibu membaca buku pada malam hari.|📖
 I [brush] my teeth.|brushes|brushing|Aku menggosok gigi.|🪥
 The sun [rises] in the east.|rise|rising|Matahari terbit di timur.|🌅`) },
-  { id: 'kemarin', e: 'Yesterday', j: 'pohon', n: 'Kemarin seru!', rahasia: ['Kata kerja yang berubah', 'Kalau sudah lewat, kata kerjanya berubah. Banyak yang ditambah <b>ed</b>: play, play<b>ed</b>. Ada juga yang jahil: go jadi <b>went</b>, eat jadi <b>ate</b>, see jadi <b>saw</b>.', 'Verbs that change', 'Yesterday, play becomes play<b>ed</b>. Some are tricky: go is <b>went</b>, eat is <b>ate</b>, see is <b>saw</b>.'], s: k(`I [went] to the beach yesterday.|go|goes|Kemarin aku pergi ke pantai.|🏖️
-We [played] in the sand.|play|plays|Kami bermain pasir.|🏖️
-She [saw] a dolphin.|see|sees|Dia melihat lumba-lumba.|🐬
-He [ate] three bananas.|eat|eats|Dia makan tiga pisang.|3:🍌
-It [was] very hot.|is|be|Cuacanya panas sekali.|☀️
-They [were] happy.|was|are|Mereka senang.|2:p:happy
-Dad [cooked] fish for dinner.|cook|cooks|Ayah memasak ikan untuk makan malam.|🐟
-I [slept] at nine.|sleep|sleeps|Aku tidur jam sembilan.|p:sleep`) },
   { id: 'tanya', e: 'Curious questions', j: 'pohon', n: 'Anak penasaran', rahasia: ['Kata tanya', '<b>What</b> = apa, <b>Who</b> = siapa, <b>Where</b> = di mana, <b>When</b> = kapan, <b>Why</b> = mengapa, <b>How many</b> = berapa banyak.', 'Question words', '<b>What</b> for things, <b>who</b> for people, <b>where</b> for places, <b>when</b> for time, <b>why</b> for reasons.'], s: k(`[What] is this?|Who|When|Apa ini?|🎁
 [Who] is she?|What|Where|Siapa dia?|p:girl
 [Where] is the bus?|Who|When|Di mana busnya?|🚌
@@ -281,7 +321,15 @@ I [slept] at nine.|sleep|sleeps|Aku tidur jam sembilan.|p:sleep`) },
 How [many] cats do you have?|much|old|Berapa banyak kucingmu?|3:🐈
 How [old] are you?|many|much|Berapa umurmu?|🎂
 What [color] is the car?|who|many|Apa warna mobil itu?|🚗
-Can you [swim]?|swimming|swims|Bisakah kamu berenang?|p:swim`) }];
+Can you [swim]?|swimming|swims|Bisakah kamu berenang?|p:swim`) },
+  { id: 'kemarin', e: 'Yesterday', j: 'pohon', n: 'Kemarin seru!', rahasia: ['Kata kerja yang berubah', 'Kalau sudah lewat, kata kerjanya berubah. Banyak yang ditambah <b>ed</b>: play, play<b>ed</b>. Ada juga yang jahil: go jadi <b>went</b>, eat jadi <b>ate</b>, see jadi <b>saw</b>.', 'Verbs that change', 'Yesterday, play becomes play<b>ed</b>. Some are tricky: go is <b>went</b>, eat is <b>ate</b>, see is <b>saw</b>.'], s: k(`I [went] to the beach yesterday.|go|goes|Kemarin aku pergi ke pantai.|🏖️
+We [played] in the sand.|play|plays|Kami bermain pasir.|🏖️
+She [saw] a dolphin.|see|sees|Dia melihat lumba-lumba.|🐬
+He [ate] three bananas.|eat|eats|Dia makan tiga pisang.|3:🍌
+It [was] very hot.|is|be|Cuacanya panas sekali.|☀️
+They [were] happy.|was|are|Mereka senang.|2:p:happy
+Dad [cooked] fish for dinner.|cook|cooks|Ayah memasak ikan untuk makan malam.|🐟
+I [slept] at nine.|sleep|sleeps|Aku tidur jam sembilan.|p:sleep`) }];
 export const EJA = { ant: ['semut', '🐜'], sun: ['matahari', '☀️'], pin: ['paku payung', '📌'], cat: ['kucing', '🐈'], hat: ['topi', '🎩'], egg: ['telur', '🥚'], dog: ['anjing', '🐕'], bus: ['bus', '🚌'], bed: ['tempat tidur', '🛏️'], key: ['kunci', '🔑'], cow: ['sapi', '🐄'], pen: ['pulpen', '🖊️'], fox: ['rubah', '🦊'], box: ['kotak', '📦'], bee: ['lebah', '🐝'] };
 // animals that hatch: [english, indonesian, picture, what it says]
 export const SATWA = k(`tiger|harimau|🐅|I am a tiger. Roar!
@@ -370,7 +418,7 @@ export const ucapHuruf = h => h[0] === 'x' ? 'X. Fox ends with X.' : `${h[0].toU
 // phonics: how a letter or a letter pair sounds. grapheme -> [name of the clip, sound in phonetic letters, example words]
 export const BUNYI = { s: ['s', 's', 'sun sock snake six sad sister'], m: ['m', 'm', 'moon milk monkey mango mom'], b: ['b', 'b', 'ball bear banana bike baby bird bus'], t: ['t', 't', 'turtle tiger tomato ten two'], f: ['f', 'f', 'fish fox foot five family'], k: ['k', 'k', 'key kite'], c: ['k', 'k', 'cat car cake cow cup cap'], ck: ['k', 'k', ''], a: ['a', 'æ', 'ant apple cat hat map'], i: ['i', 'ɪ', 'pin pig insect'], u: ['u', 'ʌ', 'sun bus cup'], e: ['e', 'ɛ', 'egg pen bed elephant'], o: ['o', 'ɑ', 'fox sock dog'], h: ['h', 'h', 'hat hand house happy helicopter'], p: ['p', 'p', 'pig pen pan pineapple'], n: ['n', 'n', 'nose nine noodles'], g: ['g', 'ɡ', ''], d: ['d', 'd', 'dog duck doll dad dance'], l: ['l', 'l', 'leg lion log'], ll: ['l', 'l', ''], r: ['r', 'ɹ', 'red rice rabbit rain run rocket'], sh: ['sh', 'ʃ', 'ship fish shell sheep'], ch: ['ch', 'ʧ', 'chick cheese chair chicken'], ee: ['ee', 'iː', 'tree bee sheep sleep'], th: ['th', 'θ', 'bath tooth mouth'], oo: ['oo', 'uː', 'moon spoon boot tooth'], ai: ['ai', 'eɪ', 'rain train snail'] };
 // phonics runs through every lesson of ages 3-12: the sounds each lesson brings in, chosen to fit its own words (first round, second round)
-export const FONIK = { hewan: 'c d', warna: 'b r', buah: 'm p', keluarga: 's f', angka: 't s', tubuh: 'n l', mainan: 'b d', makan: 'r c', huruf1: 'a i', hutan: 't s', huruf2: 'e m', kendaraan: 'r h', huruf3: 'o b', cuaca: 'u m', huruf4: 'i k', baju: 'c a', huruf5: 'e o', gerak: 'd r', rasa: 'h s', salam: 'ee', sekolah: 'oo', jamak: 'sh', sifat: 'ai', tobe: 'th', rumah: 'ch', sedang: 'ee', suka: 'oo', kerja: 'ch', harian: 'th', kemarin: 'ai', tanya: 'sh' };
+export const FONIK = { hewan: 'c d', warna: 'b r', buah: 'm p', keluarga: 's f', angka: 't s', tubuh: 'n l', mainan: 'b d', makan: 'r c', laut: 's d', kebun: 'f t', huruf1: 'a i', hutan: 't s', huruf2: 'e m', kendaraan: 'r h', huruf3: 'o b', cuaca: 'u m', huruf4: 'i k', baju: 'c a', huruf5: 'e o', gerak: 'd r', rasa: 'h s', safari: 'k l', pantai: 'b s', dapur: 'c p', angkasa: 'p t', salam: 'ee', sekolah: 'oo', jamak: 'sh', sifat: 'ai', tobe: 'th', rumah: 'ch', sedang: 'ee', suka: 'oo', kerja: 'ch', harian: 'th', kemarin: 'ai', tanya: 'sh' };
 // words to blend, sound by sound
 export const GABUNG = { tunas: ['a n t', 'p i n', 'p a n', 'c a t', 'h a t', 'm a p', 'p e n', 'p i g', 's u n', 'b u s', 'c u p', 'b e d', 'd o g', 'l o g'], pohon: ['sh i p', 'f i sh', 'sh e ll', 'ch i ck', 'b ee', 't r ee', 'sh ee p', 's l ee p', 'b a th', 't oo th', 'm oo n', 'b oo t', 's p oo n', 'r ai n', 't r ai n', 's n ai l'] };
 // extra words for the sounds (the names are the audio files they are in)

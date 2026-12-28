@@ -12,7 +12,7 @@ export const GERAK = {
   cari: G(['moss-bingung', 'moss-dadah'], 1000, [x(-8), x(8), x(-8)]), tidur: G(['moss-tidur'], 900, ['scale(1)', 'scale(1.04,1.03)', 'scale(1)'], 2600), senang: G(['moss-sorak', 'moss-telinga'], 520, [y(0), y(-9), y(0)]), bingung: G(['moss-bingung'], 900, [r(-5), r(5), r(-5)], 1800), besar: G(['moss-sayapatas', 'moss-angkat'], 700, ['scale(.86)', 'scale(1.16)', 'scale(.86)']), kecil: G(['moss-peluk'], 900, ['scale(1)', 'scale(.6)', 'scale(.6)', 'scale(1)'], 2400) };
 const DIAM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // starts a movement on the element that holds Moss; gives a stop
-export function gerakkan(e, nama) { const g = GERAK[nama], im = e.querySelector('img'); let n = 0; pose(im, g.p.at(-1)); const t = g.p.length > 1 ? setInterval(() => { if (!e.isConnected) return clearInterval(t); pose(im, g.p[n++ % g.p.length]); }, DIAM ? Math.max(900, g.ms) : g.ms) : 0, a = DIAM ? null : e.animate(g.k.map(transform => ({ transform })), { duration: g.d, iterations: Infinity, easing: 'ease-in-out' }); return () => { clearInterval(t); a?.cancel(); }; }
+export function gerakkan(e, nama) { const g = GERAK[nama], im = e.querySelector('img'); let n = 0; pose(im, g.p.at(-1)); const t = g.p.length > 1 ? setInterval(() => { if (!e.isConnected) return clearInterval(t); pose(im, g.p[n++ % g.p.length]); }, DIAM ? Math.max(900, g.ms) : g.ms) : 0, a = DIAM ? null : e.animate(g.k.map(transform => ({ transform })), { duration: g.d, iterations: Infinity, easing: 'ease-in-out', composite: 'add' }); return () => { clearInterval(t); a?.cancel(); }; }
 
 // what to act out for a word (null when a word cannot be acted out)
 export const gerakan = w => { const g = K.GERAKAN[w[0]]; return g ? { t: 'tiru', w, p: g[0], m: g[1], g: w[2] } : null; };
@@ -21,7 +21,7 @@ export const gerakanUnit = u => (K.GERAKAN_UNIT[u.id] || []).map(x => Array.isAr
 
 // the question that goes with a picture, so it is clear what to say
 const BANYAK = ['shoes', 'socks', 'pants', 'glasses', 'scissors', 'grapes', 'noodles'], LAWAN = { big: 'qbesar', small: 'qbesar', hot: 'qpanas', cold: 'qpanas', fast: 'qcepat', slow: 'qcepat', new: 'qbaru', old: 'qbaru' }, ada = (u, en) => K.kata(K.unit(u)).some(w => w[0] === en);
-export const tanyaApa = ([en, , g]) => LAWAN[en] || (/^w:/.test(g) ? 'qwarna' : /^n:/.test(g) ? 'qangka' : ada('gerak', en) ? 'qgerak' : ada('rasa', en) ? 'qrasa' : /^p:|^fam$/.test(g) ? 'qsiapa' : BANYAK.includes(en) ? 'qbanyak' : TAS.hewan[2].includes(en) || ['fish', 'octopus'].includes(en) ? 'qhewan' : ada('buah', en) ? 'qbuah' : 'qapa');
+export const tanyaApa = ([en, , g]) => LAWAN[en] || (/^w:/.test(g) ? 'qwarna' : /^n:/.test(g) ? 'qangka' : ada('gerak', en) ? 'qgerak' : ada('rasa', en) ? 'qrasa' : /^p:|^fam$/.test(g) ? 'qsiapa' : BANYAK.includes(en) ? 'qbanyak' : TAS.hewan[2].includes(en) || ['fish', 'octopus'].includes(en) || ada('laut', en) || ada('safari', en) ? 'qhewan' : ada('buah', en) ? 'qbuah' : 'qapa');
 export const BICARA = {
   // a picture; the child says the word, hears the word, and can listen to both. Nobody gives a mark: a computer cannot judge a small child's speech fairly.
   async ingat(q, a, C) { for (const [i, w] of q.ws.entries()) { await kartu(w, i); if (!a.isConnected) return true; } return true;
