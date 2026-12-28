@@ -21,7 +21,7 @@ export const gerakanUnit = u => (K.GERAKAN_UNIT[u.id] || []).map(x => Array.isAr
 
 // the question that goes with a picture, so it is clear what to say
 const BANYAK = ['shoes', 'socks', 'pants', 'glasses', 'scissors', 'grapes', 'noodles'], LAWAN = { big: 'qbesar', small: 'qbesar', hot: 'qpanas', cold: 'qpanas', fast: 'qcepat', slow: 'qcepat', new: 'qbaru', old: 'qbaru' }, ada = (u, en) => K.kata(K.unit(u)).some(w => w[0] === en);
-export const tanyaApa = ([en, , g]) => LAWAN[en] || (/^w:/.test(g) ? 'qwarna' : /^n:/.test(g) ? 'qangka' : ada('gerak', en) ? 'qgerak' : ada('rasa', en) ? 'qrasa' : /^p:|^fam$/.test(g) ? 'qsiapa' : BANYAK.includes(en) ? 'qbanyak' : TAS.hewan[2].includes(en) || ['fish', 'octopus'].includes(en) ? 'qhewan' : ada('buah', en) ? 'qbuah' : 'qapa');
+export const tanyaApa = ([en, , g]) => LAWAN[en] || (/^w:/.test(g) ? 'qwarna' : /^n:/.test(g) ? 'qangka' : ada('gerak', en) ? 'qgerak' : ada('rasa', en) ? 'qrasa' : /^p:|^fam$/.test(g) ? 'qsiapa' : BANYAK.includes(en) ? 'qbanyak' : TAS.hewan[2].includes(en) || ['fish', 'octopus'].includes(en) || ada('laut', en) || ada('safari', en) ? 'qhewan' : ada('buah', en) ? 'qbuah' : 'qapa');
 export const BICARA = {
   // a picture; the child says the word, hears the word, and can listen to both. Nobody gives a mark: a computer cannot judge a small child's speech fairly.
   async ingat(q, a, C) { for (const [i, w] of q.ws.entries()) { await kartu(w, i); if (!a.isConnected) return true; } return true;

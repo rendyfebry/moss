@@ -5,7 +5,7 @@
 // Every round for these ages also has a thread of phonics (and of letters, from 3 years on) mixed in between its own steps.
 // and two or three steps without a right or wrong answer: remember a word and say it, and act a word out with Moss.
 // Rules: no question twice in a round, no activity or word twice in a row when it can be avoided, and what came up lately comes up last.
-import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { sisip } from './speak-and-move.js'; import { buat } from './sorting.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
+import * as K from './curriculum.js'; import { untai } from './phonics.js'; import { sisip, gerakan, gerakanUnit } from './speak-and-move.js'; import { buat } from './sorting.js'; import { BARANG, acak, ambil, segar, terbaik } from './activities.js';
 let X; export const pasang = x => X = x;
 const IDS = K.JENJANG.map(j => j.id), tk = j => IDS.indexOf(j); export const layak = u => tk(u.j) <= tk(X.P().j);
 // with English-only help these topics have no pictures that settle the meaning, so fill-in questions replace the matching ones
@@ -81,6 +81,18 @@ function kalimat(u, r, st, W) { const SK = K.kalimat(u), tertutup = TEKS.include
   if (r < 2 && W.length) { const ws = acak(r ? W.slice(4) : W.slice(0, 4)); let n = 0; const [q, sisa] = ajar(ws, w => ({ t: 'kenal', w }), w => satuan(w, W, r, st)); return [...(r ? [] : [tip]), ...q, ...tata([...sisa.slice(0, 1).map(w => satuan(w, W, r, st)), ...banyak(3), ...kartuCocok(u, r, ws), ...G.ambil(1)], q), ...bos()]; }
   if (r < 2) return [tip, ...tata([...banyak(6), ...kal()], [tip]), ...bos()];
   return [...tata([...(W.length ? segar(W, 2, 'kata').map(w => satuan(w, W, r, st, ['balon'])) : []), ...banyak(W.length ? 4 : 7), ...(W.length ? kartuCocok(u, r, W) : kal()), ...(W.length ? G.ambil(1) : [])]), ...bos()]; }
+
+// ---------- the light steps of the journey: a few questions of one kind. `semua` = both halves of the words have been taught
+export function latihan(u, m, semua) { const st = mulaiSt(), W0 = K.kata(u), W = semua ? W0 : W0.slice(0, Math.ceil(W0.length / 2)), SK = K.kalimat(u), pohon = X.P().j === 'pohon', baru = (n, bukan = []) => beda(acak(W), n, bukan), lain = (n, w) => beda(acak(W0), n, w), r = semua ? 1 : 0;
+  const kartu = () => { const a = baru(3), b = beda(acak(W), 4, a), k = ws => ({ t: 'kartu', ws, teks: pohon }); return b.length > 2 ? [k(a), k(b.slice(0, 4))] : [k(baru(4))]; };
+  const M = { balon: () => baru(2).map(w => ({ t: 'balon', w, lain: lain(4, [w]) })), kartu, hilang: () => [0, 1, 2].map(i => { const s = baru(i ? 4 : 3), w = ambil(s); return { t: 'hilang', ws: s, w, lain: lain(2, s) }; }).filter(q => q.lain.length > 1), urut: () => [2, 3, 3].map(n => ({ t: 'urut', ws: baru(4), n })), cocok: () => [...kartuCocok(u, r, W), ...kartuCocok(u, r, W)], kemas: () => { const q = [buat(W0), buat(W0)].filter(Boolean).map(q => ({ t: 'kemas', ...q })); return q.length ? q : kartu(); },
+    suap: () => baru(3).map(w => ({ t: 'suap', w, n: K.HITUNG.includes(w[0]) && semua ? 2 : undefined, lain: beda(acak(K.makanan), 3, [w]) })), eja: () => acak(W0.filter(w => /^[a-z]{3,8}$/.test(w[0]))).slice(0, 3).map(w => ({ t: 'eja', k: w[0], id: w[1], g: w[2] })), susun: () => acak(SK).slice(0, 3).map(s => ({ t: 'susun', s })), isi: () => acak(SK).slice(0, 4).map(s => ({ t: 'isi', s })),
+    // two rounds of sounds without the tracing in the second one, the same question never twice
+    suara: () => { const a = untai(u, 0, W0)[0], b = untai(u, 1, W0)[0].filter(q => q.t !== 'jejak'), o = []; for (const q of [...a, ...b]) if (!o.some(x => x.t === q.t && (x.g || x.k) === (q.g || q.k) && x.t !== 'bunyiawal')) o.push(q); return o.slice(0, 5); },
+    bicara: () => { const w = W.length ? baru(3).map(w => [w]) : acak(SK.filter(s => s.en.split(' ').length > 2)).slice(0, 3).map(s => [[s.en, '', s.g, s.celah]]), g = ambil(acak([...W.map(gerakan), ...gerakanUnit(u)].filter(Boolean)).slice(0, 4)), i = w.map(ws => ({ t: 'ingat', ws })); return g ? [i[0], i[1], g, i[2]].filter(Boolean) : i; } };
+  return M[m](); }
+// the big challenge at the end of a unit: the last round of its topic, or of both topics together
+export function juara(us) { const [a, b] = us; if (!b) return soal(a, 2); const x = soal(a, 2).filter(q => q.t !== 'besar'), y = soal(b, 2); return [...x.slice(0, 5), ...y.filter(q => q.t !== 'besar').slice(0, 5), ...y.filter(q => q.t === 'besar')]; }
 
 // a missed question comes back once, as another activity about the same thing where there is one
 export function kembali(q, r) { if (q.w && ['dengar', 'benar', 'baca', 'sebut'].includes(q.t)) { const un = X.asal(q.w[0]), W = un ? K.kata(un) : []; if (W.length > 3) return { ...satuan(q.w, W, r, { ...mulaiSt(), balon: 1 }, [q.t, 'eja', 'balon']), lagi: true }; } if (q.s && (q.t === 'arti' || q.t === 'simak') && !q.teks) return { ...q, t: q.t === 'arti' ? 'simak' : 'arti', lagi: true }; return { ...q, lagi: true }; }
